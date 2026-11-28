@@ -18,6 +18,7 @@ boot_splash/show_image=false
 
 [autoload]
 
+ui="*res://ui/_manager.gd"
 save="*res://save/_manager.gd"
 
 [display]
