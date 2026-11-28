@@ -21,11 +21,8 @@ func game():
 
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		print("bye bye")
-
 		net.go_offline()
 		save.local.write()
-
 		get_tree().quit()
 
 func close_game():

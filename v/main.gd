@@ -1,55 +1,44 @@
 extends Control
 
-@onready var control_panel = preload("res://control_panel.tscn").instantiate()
-@onready var preview = preload("res://preview.tscn").instantiate()
-
-@onready var save = preload("res://save.gd").new()
-
-@onready var server = $HTTPServer
-
-var html = """
-<style>:root{color-scheme:dark;}</style>
-<button id="change">Change emotion</button>
-<script>
-change.onclick = async () => console.log(await (await fetch('/')).text());
-</script>
-"""
-
 func _ready():
+	get_tree().set_auto_accept_quit(false)
+	game()
+
+func game():
 	var icon = preload("res://assets/avatar.png").get_image()
 	NativeTray.init_tray("My Game", icon)
 	NativeTray.hide_window()
 
-	NativeTray.on_tray_left_clicked.connect(func():
-			NativeTray.show_window()
-	)
-
-	NativeTray.add_menu_item(1, "Open", false, false)
-	NativeTray.add_menu_item(2, "Exit", false, false)
-	NativeTray.on_menu_item_selected.connect(_on_menu)
-
 	print("hi world, its shark 🦈")
+	print("shark visits = ", save.local.data.visits)
 
-	# var s = save.read()
-	# if s == null:
-	# 	s = savefile.new()
-	# 	s.data = {"visits": 0}
-	# s.data.visits = int(s.data.get("visits", 0)) + 1
-	# save.write(s)
-
-	# print("shark visits = ", s.data.visits)
+	save.local.data.visits += 1
 
 	add_child(preview)
 	add_child(control_panel)
 
-	server.router.handle_get("/", func(_p, _q, _h, _b):
-		var res = HTTPResponse.ok(html)
-		res.set_header("Content-Type", "text/html; charset=utf-8")
-		return res
-	)
-	server.start(8080)
+func _notification(what):
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save.local.write()
+		get_tree().quit()
 
-func _on_menu(id: int):
-	match id:
-		1: NativeTray.show_window()
-		2: get_tree().quit()
+func close_game():
+	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+
+# im not gonna do stupid 2d animation because its so hard and why
+# maybe better make some pixel cute thingie
+# maybe also with some cute 8 bit sounds
+# like in windows xp and older vibes
+# just like i made in web but in godot
+# basically just simple images, simple moving, and sounds
+
+#var d_sum = 0
+#const d_speed = 4
+#const amplitude = 12
+#
+#func _ready():
+#	pass
+#
+#func _process(d):
+#	d_sum += d
+#	position.y = ((sin(d_sum) * d_speed) ** 0.5) * amplitude
