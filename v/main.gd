@@ -1,14 +1,14 @@
 extends Node
 
-var is_hidden: bool
+var is_hidden: bool = false
 
-func _ready():
+func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 	game()
 
-func _process(_delta: float) -> void:
-	if GlobalInput.is_global_key_pressed(KEY_CTRL) and GlobalInput.is_global_key_just_pressed(KEY_H):
-		toggle_tray_window()
+#func _process(_delta: float) -> void:
+#	if GlobalInput.is_global_key_pressed(KEY_CTRL) and GlobalInput.is_global_key_just_pressed(KEY_H):
+#		toggle_tray_window()
 
 func toggle_tray_window() -> void:
 	is_hidden = !is_hidden
@@ -16,27 +16,27 @@ func toggle_tray_window() -> void:
 		NativeTray.hide_window()
 	else:
 		NativeTray.show_window()
-		# Дополнительно возвращаем фокус окну Godot
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 		get_window().grab_focus()
 
-func game():
+func game() -> void:
 	print("hi world, its shark 🦈")
 	print("shark visits = ", save.local.data.visits)
 
 	save.local.data.visits += 1
 
 	var icon = preload("res://assets/avatar.png").get_image()
-
 	NativeTray.init_tray("My Game", icon)
+
+	is_hidden = true
+	await get_tree().process_frame
 	NativeTray.hide_window()
 
-func _notification(what):
+func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		save.local.write()
 		get_tree().quit()
 
-func close_game():
+func close_game() -> void:
 	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 
 # im not gonna do stupid 2d animation because its so hard and why

@@ -24,12 +24,13 @@ save="*res://save/_manager.gd"
 [display]
 
 window/size/mode=4
+window/subwindows/embed_subwindows=false
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godothttpserver/plugin.cfg")
+enabled=PackedStringArray()
 
 [gui]
 
