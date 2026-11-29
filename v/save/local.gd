@@ -4,15 +4,13 @@ class_name save_local
 
 const SAVE_PATH := "user://save_file.tres"
 
-var data: save_file
+var data := save_file.new()
 
 func _ready() -> void:
-	read()
 	data.changed.connect(write)
 
-func read() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
-		data = save_file.new()
+		return
 
 	data = load(SAVE_PATH)
 

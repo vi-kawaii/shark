@@ -1,21 +1,35 @@
-extends Control
+extends Node
+
+var is_hidden: bool
 
 func _ready():
 	get_tree().set_auto_accept_quit(false)
 	game()
 
-func game():
-	var icon = preload("res://assets/avatar.png").get_image()
-	NativeTray.init_tray("My Game", icon)
-	NativeTray.hide_window()
+func _process(_delta: float) -> void:
+	if GlobalInput.is_global_key_pressed(KEY_CTRL) and GlobalInput.is_global_key_just_pressed(KEY_H):
+		toggle_tray_window()
 
+func toggle_tray_window() -> void:
+	is_hidden = !is_hidden
+	if is_hidden:
+		NativeTray.hide_window()
+	else:
+		NativeTray.show_window()
+		# Дополнительно возвращаем фокус окну Godot
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		get_window().grab_focus()
+
+func game():
 	print("hi world, its shark 🦈")
 	print("shark visits = ", save.local.data.visits)
 
 	save.local.data.visits += 1
 
-	add_child(preview)
-	add_child(control_panel)
+	var icon = preload("res://assets/avatar.png").get_image()
+
+	NativeTray.init_tray("My Game", icon)
+	NativeTray.hide_window()
 
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:

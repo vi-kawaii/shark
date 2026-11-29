@@ -1,9 +1,15 @@
-extends VBoxContainer
+extends CanvasLayer
 
 class_name ui_control_panel
 
+var vbox := VBoxContainer.new()
+
 func _ready() -> void:
-	size_flags_horizontal = Control.SIZE_SHRINK_END | Control.SIZE_EXPAND
+	vbox.mouse_filter = Control.MOUSE_FILTER_PASS
+	vbox.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	vbox.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	vbox.offset_right = -20.0 # небольшой отступ от правого края
+	add_child(vbox)
 
 	_add_button("Button", "One", _on_one_pressed)
 	_add_button("Button2", "Two", _on_two_pressed)
@@ -14,7 +20,7 @@ func _add_button(node_name: String, button_text: String, callback: Callable) -> 
 	btn.name = node_name
 	btn.text = button_text
 	btn.pressed.connect(callback)
-	add_child(btn)
+	vbox.add_child(btn)
 	return btn
 
 func _on_one_pressed() -> void:
