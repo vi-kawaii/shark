@@ -11,6 +11,9 @@ config_version=5
 [application]
 
 config/name="animeow"
+config/name_localized={
+"ru_RU": "анимяу"
+}
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 run/max_fps=30
@@ -198,6 +201,11 @@ crouch={
 [input_devices]
 
 joypads/ignore_joypad_on_unfocused_application=true
+
+[internationalization]
+
+locale/locale_filter_mode=0
+locale/country_filter=["RU"]
 
 [physics]
 

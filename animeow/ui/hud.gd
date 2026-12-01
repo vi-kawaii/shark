@@ -11,7 +11,6 @@ func _ready():
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	# ЛЕВЫЙ НИЖНИЙ УГОЛ - здоровье и броня
 	var stats_box = VBoxContainer.new()
 	stats_box.anchor_left = 0.0
 	stats_box.anchor_top = 1.0
@@ -29,7 +28,6 @@ func _ready():
 
 	add_child(stats_box)
 
-	# ПРАВЫЙ ВЕРХНИЙ УГОЛ - карта
 	var map_label = Label.new()
 	map_label.text = "Карта"
 	map_label.anchor_left = 1.0
@@ -39,7 +37,6 @@ func _ready():
 	map_label.offset_top = 10
 	add_child(map_label)
 
-	# ПРАВЫЙ НИЖНИЙ УГОЛ - оружие и патроны
 	weapon_box = VBoxContainer.new()
 	weapon_box.anchor_left = 1.0
 	weapon_box.anchor_right = 1.0
@@ -49,7 +46,6 @@ func _ready():
 	weapon_box.offset_right = -10
 	weapon_box.offset_top = -10
 	weapon_box.offset_bottom = -10
-	# Заставляем контейнер автоматически расти вверх при добавлении новых строк:
 	weapon_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
 
 	var ammo_label = Label.new()
@@ -63,8 +59,6 @@ func add_weapon(title: String) -> Label:
 	var l = Label.new()
 	l.text = title
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-
-	#weapon_labels.append(l)
 
 	return l
 
