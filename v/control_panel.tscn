@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bx33sp38omtn3"]
+
+[ext_resource type="Script" uid="uid://cgn7hb4iwl7pd" path="res://control_panel.gd" id="1_wwxm1"]
+
+[node name="ControlPanel" type="Window" unique_id=1926596265]
+oversampling_override = 1.0
+size = Vector2i(260, 220)
+script = ExtResource("1_wwxm1")
+
+[node name="Panel" type="Panel" parent="." unique_id=456023885]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=2039708341]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=1537631383]
+layout_mode = 2
+alignment = 1

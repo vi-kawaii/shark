@@ -6,10 +6,6 @@ func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 	game()
 
-#func _process(_delta: float) -> void:
-#	if GlobalInput.is_global_key_pressed(KEY_CTRL) and GlobalInput.is_global_key_just_pressed(KEY_H):
-#		toggle_tray_window()
-
 func toggle_tray_window() -> void:
 	is_hidden = !is_hidden
 	if is_hidden:
@@ -20,9 +16,9 @@ func toggle_tray_window() -> void:
 
 func game() -> void:
 	print("hi world, its shark 🦈")
-	print("shark visits = ", save.local.data.visits)
+	print("shark visits = ", save.data.visits)
 
-	save.local.data.visits += 1
+	save.data.visits += 1
 
 	var icon = preload("res://assets/avatar.png").get_image()
 	NativeTray.init_tray("My Game", icon)
@@ -33,7 +29,7 @@ func game() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		save.local.write()
+		save.write()
 		get_tree().quit()
 
 func close_game() -> void:

@@ -18,8 +18,9 @@ boot_splash/show_image=false
 
 [autoload]
 
-ui="*res://ui/_manager.gd"
-save="*res://save/_manager.gd"
+save="*uid://dhsfjlto7r56w"
+control_panel="*uid://bx33sp38omtn3"
+preview="*uid://dusvjpr06vwar"
 
 [display]
 
@@ -30,7 +31,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray()
+enabled=PackedStringArray("res://addons/gitot/plugin.cfg")
 
 [gui]
 
