@@ -1,8 +1,0 @@
-# Godot 4+ specific ignores
-.godot/
-/android/
-
-# тяжёлые тестовые ассеты
-*test_huge.png
-*test_huge2.png
-*test_huge3.png
