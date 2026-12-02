@@ -2,10 +2,23 @@ extends CharacterBody3D
 
 class_name player_manager
 
-@onready var state := player_state.new()
-@onready var speed := player_speed.new()
-@onready var physics := player_physics.new()
-@onready var crouch := player_crouch.new()
+enum MoveMode { WALK, RUN, CROUCH }
+
+@export var walk := 5.0
+@export var run := 9.0
+@export var crouch_speed := 2.5
+
+@export var jump_velocity := 5.5
+@export var acceleration := 12.0
+@export var air_acceleration := 4.0
+@export var friction := 14.0
+@export var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+@export var height_ratio := 0.5
+@export var stand_camera_height := 1.6
+@export var camera_height := 1.0
+
+var crouching := false
 
 var _default_height: float
 var _capsule: CapsuleShape3D
@@ -20,26 +33,13 @@ func _ready() -> void:
 	#	"res://player/test_huge2.png",
 	#	"res://player/test_huge3.png"
 	#])
-	var collision := CollisionShape3D.new()
-	collision.shape = CapsuleShape3D.new()
-	add_child(collision)
-
-	var visual := Node3D.new()
-	visual.name = "Visual"
-	add_child(visual)
-
-	var mesh := MeshInstance3D.new()
-	mesh.mesh = CapsuleMesh.new()
-	visual.add_child(mesh)
 
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	_capsule = collision.shape as CapsuleShape3D
+	_capsule = $CollisionShape3D.shape as CapsuleShape3D
 	_default_height = _capsule.height
 
 	camera.cam.make_current()
 	camera.third_person.target = self
-
-	global_position.y += 2
 
 func _physics_process(delta: float) -> void:
 	_handle_crouch()
@@ -49,39 +49,51 @@ func _physics_process(delta: float) -> void:
 
 func _handle_crouch() -> void:
 	var want_crouch := Input.is_action_pressed("crouch")
-	if want_crouch == state.crouch:
+	if want_crouch == crouching:
 		return
 
-	state.crouch = want_crouch
-	_capsule.height = crouch.get_capsule_height(_default_height, state.crouch)
-	camera.cam.position.y = crouch.get_camera_height(state.crouch)
+	crouching = want_crouch
+	_capsule.height = get_capsule_height(_default_height, crouching)
+	camera.cam.position.y = get_camera_height(crouching)
 
 func _handle_horizontal(delta) -> void:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction: Vector3 = (camera.get_yaw_basis() * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 
 	if direction.length() > 0.1:
-		var s := speed.get_value(_current_move_mode())
-		var accel: float = physics.acceleration if is_on_floor() else physics.air_acceleration
+		var s := get_speed(_current_move_mode())
+		var accel: float = acceleration if is_on_floor() else air_acceleration
 		velocity = apply_horizontal(direction, s, accel, delta)
 	elif is_on_floor():
 		velocity = apply_friction(delta)
 
-func _current_move_mode() -> player_speed.MoveMode:
-	if state.crouch:
-		return player_speed.MoveMode.CROUCH
+func _current_move_mode() -> MoveMode:
+	if crouching:
+		return MoveMode.CROUCH
 	if Input.is_action_pressed("sprint"):
-		return player_speed.MoveMode.RUN
-	return player_speed.MoveMode.WALK
+		return MoveMode.RUN
+	return MoveMode.WALK
+
+func get_speed(mode: MoveMode) -> float:
+	match mode:
+		MoveMode.CROUCH: return crouch_speed
+		MoveMode.RUN: return run
+		_: return walk
+
+func get_capsule_height(default_height: float, is_crouching: bool) -> float:
+	return default_height * (height_ratio if is_crouching else 1.0)
+
+func get_camera_height(is_crouching: bool) -> float:
+	return camera_height if is_crouching else stand_camera_height
 
 func _handle_vertical(delta) -> void:
 	if not is_on_floor():
 		velocity = apply_gravity(delta)
-	elif Input.is_action_just_pressed("jump") and not state.crouch:
-		velocity.y = physics.jump_velocity
+	elif Input.is_action_just_pressed("jump") and not crouching:
+		velocity.y = jump_velocity
 
 func apply_gravity(delta: float) -> Vector3:
-	velocity.y -= physics.gravity * delta
+	velocity.y -= gravity * delta
 	return velocity
 
 func apply_horizontal(direction: Vector3, s: float, accel: float, delta: float) -> Vector3:
@@ -93,6 +105,6 @@ func apply_horizontal(direction: Vector3, s: float, accel: float, delta: float) 
 	return velocity
 
 func apply_friction(delta: float) -> Vector3:
-	velocity.x = move_toward(velocity.x, 0.0, physics.friction * delta)
-	velocity.z = move_toward(velocity.z, 0.0, physics.friction * delta)
+	velocity.x = move_toward(velocity.x, 0.0, friction * delta)
+	velocity.z = move_toward(velocity.z, 0.0, friction * delta)
 	return velocity

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dyncm1g2jonge"]
+
+[ext_resource type="Script" uid="uid://1210eigi24ts" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_oul6g"]
+
+[node name="Player" type="CharacterBody3D" unique_id=2032812501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1362378130]
+shape = SubResource("CapsuleShape3D_rkbax")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1779498655]
+mesh = SubResource("CapsuleMesh_oul6g")
