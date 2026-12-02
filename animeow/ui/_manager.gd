@@ -1,6 +1,6 @@
 extends Node
 
-var hud := ui_hud.new()
+var hud := preload("res://ui/hud.tscn").instantiate()
 var crosshair := ui_crosshair.new()
 
 func _ready() -> void:
