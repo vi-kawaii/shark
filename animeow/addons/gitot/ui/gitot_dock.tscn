@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bqsbck70725p5"]
 
-[ext_resource type="Script" path="res://addons/gitot/ui/gitot_dock.gd" id="1_ap6ej"]
-[ext_resource type="Script" path="res://addons/gitot/ui/gitot_settings_panel.gd" id="2_p48el"]
+[ext_resource type="Script" uid="uid://dvrid6vinal8o" path="res://addons/gitot/ui/gitot_dock.gd" id="1_ap6ej"]
+[ext_resource type="Script" uid="uid://b7rnwqcf67vxe" path="res://addons/gitot/ui/gitot_settings_panel.gd" id="2_p48el"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_104oe"]
 
@@ -212,7 +212,7 @@ tooltip_text = "Range: 30-900 s (default 120 s)"
 min_value = 30.0
 max_value = 900.0
 step = 5.0
-value = 60.0
+value = 120.0
 rounded = true
 suffix = "s"
 
@@ -233,7 +233,7 @@ layout_mode = 2
 tooltip_text = "Range: 1-50 (default 10)"
 min_value = 1.0
 max_value = 50.0
-value = 6.0
+value = 10.0
 rounded = true
 
 [node name="StatusLettersCheck" type="CheckButton" parent="MainVBox/MainTopPanel/VBox/SettingsPanel/VBox" unique_id=1873246690]
@@ -253,6 +253,7 @@ unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Confirmation dialogue before amending the last commit.
 A commit already pushed to origin always asks."
+button_pressed = true
 text = "Confirm Amend"
 
 [node name="ConfirmCreateBranchCheck" type="CheckButton" parent="MainVBox/MainTopPanel/VBox/SettingsPanel/VBox" unique_id=450918464]
@@ -267,6 +268,7 @@ unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Also print Gitot's log lines in Godot's Output panel.
 Off: they only appear in the Gitot console. Fatal errors always print."
+button_pressed = true
 text = "Echo log to Output"
 
 [node name="AutoRefreshCheck" type="CheckButton" parent="MainVBox/MainTopPanel/VBox/SettingsPanel/VBox" unique_id=1869038813]
@@ -281,7 +283,6 @@ unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Opt-out of Gitot Issues Tracker
 (will clear your PAT) ⚠ Restart Required ⚠"
-button_pressed = true
 text = "Gitot Issues Tracker"
 
 [node name="----" type="HSeparator" parent="MainVBox/MainTopPanel/VBox/SettingsPanel/VBox" unique_id=935116010]

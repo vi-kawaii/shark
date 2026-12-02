@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bhu1np4ftfnpt"]
+
+[ext_resource type="Script" uid="uid://dj3v4bhxpds0r" path="res://loading.gd" id="1_if80k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6wi0v"]
+bg_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m1k7q"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="Loading" type="CanvasLayer" unique_id=1527006430]
+script = ExtResource("1_if80k")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1792047092]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Control" type="Control" parent="ColorRect" unique_id=1308669767]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="ColorRect/Control" unique_id=487545247]
+custom_minimum_size = Vector2(360, 3)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -1.5
+offset_right = 180.0
+offset_bottom = 1.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_6wi0v")
+theme_override_styles/fill = SubResource("StyleBoxFlat_m1k7q")
+max_value = 1.0
+show_percentage = false

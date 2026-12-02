@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://brersai1cebsv"]
 
-[ext_resource type="Script" path="res://addons/gitot/ui/gitot_diff_panel.gd" id="1_wlcbe"]
-[ext_resource type="Script" path="res://addons/gitot/ui/gitot_commit_files_list.gd" id="2_u4bgp"]
+[ext_resource type="Script" uid="uid://dssbvg5uewk0d" path="res://addons/gitot/ui/gitot_diff_panel.gd" id="1_wlcbe"]
+[ext_resource type="Script" uid="uid://dxien1iq2l5h0" path="res://addons/gitot/ui/gitot_commit_files_list.gd" id="2_u4bgp"]
 
 [sub_resource type="DPITexture" id="DPITexture_u4bgp"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#e0e0e0\" d=\"m8 9.669-3.536 2.583H7v2.537h2v-2.537h2.536zm0-3.314L4.464 3.772H7V1.235h2v2.537h2.536zm-7.296.73h14.591v1.831H.704z\"/></svg>

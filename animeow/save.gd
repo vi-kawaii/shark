@@ -1,7 +1,5 @@
 extends Node
 
-class_name save_local
-
 const SAVE_PATH := "user://save_file.tres"
 
 var data := save_file.new()

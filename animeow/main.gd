@@ -9,9 +9,9 @@ func _ready():
 
 func game():
 	print("hi world, its shark 🦈")
-	print("shark visits = ", save.local.data.visits)
+	print("shark visits = ", save.data.visits)
 
-	save.local.data.visits += 1
+	save.data.visits += 1
 
 	weapon.equip("1. Бита")
 	weapon.equip("2. Пистолет")
@@ -22,7 +22,7 @@ func game():
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		net.go_offline()
-		save.local.write()
+		save.write()
 		get_tree().quit()
 
 func close_game():

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjffjg8few7s6"]
 
-[ext_resource type="Script" path="res://addons/gitot/ui/gitot_lfs_panel.gd" id="1_lfs"]
+[ext_resource type="Script" uid="uid://ccrot0uac7dld" path="res://addons/gitot/ui/gitot_lfs_panel.gd" id="1_lfs"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_1f6tb"]
 vertical = true
