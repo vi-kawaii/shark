@@ -31,7 +31,7 @@ net="*res://net.gd"
 loading="*uid://bhu1np4ftfnpt"
 camera="*res://camera/_manager.gd"
 player="*res://player/_manager.gd"
-map="*res://map/_manager.gd"
+map="*res://map.gd"
 
 [display]
 

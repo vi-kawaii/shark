@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b6tdtqptpcjyt"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_p61xq"]
+size = Vector2(20, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p61xq"]
+size = Vector3(20, 0.5, 20)
+
+[node name="First" type="Node3D" unique_id=791302935]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=509631417]
+mesh = SubResource("PlaneMesh_p61xq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1576530837]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=212652941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_p61xq")

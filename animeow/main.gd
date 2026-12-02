@@ -1,6 +1,5 @@
 extends Node3D
 
-@onready var map := map_manager.new()
 @onready var player := player_manager.new()
 
 func _ready():
