@@ -2,7 +2,9 @@ extends Node3D
 
 @onready var first := preload("res://map/first.tscn").instantiate()
 @onready var player := preload("res://player.tscn").instantiate()
+@onready var hud := preload("res://hud.tscn").instantiate()
 
 func _ready() -> void:
 	add_child(first)
 	add_child(player)
+	add_child(hud)
