@@ -27,6 +27,8 @@ var is_active: bool
 
 var idxs: Array[int]
 
+@export var camera: Variant
+
 func _ready() -> void:
 	#idxs = loading.append_array([
 	#	"res://player/test_huge.png",
@@ -39,7 +41,7 @@ func _ready() -> void:
 	_default_height = _capsule.height
 
 	camera.cam.make_current()
-	camera.third_person.target = self
+	camera.target = self
 
 func _physics_process(delta: float) -> void:
 	_handle_crouch()

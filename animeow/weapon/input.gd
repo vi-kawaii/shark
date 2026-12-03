@@ -9,5 +9,5 @@ func handle(e: InputEvent):
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 		if e.pressed:
 			weapon.fire()
-	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
-		camera.aim_mode = e.pressed
+	#elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
+		#cam.aim_mode = e.pressed
