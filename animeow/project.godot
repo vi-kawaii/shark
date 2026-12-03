@@ -25,7 +25,6 @@ boot_splash/show_image=false
 weapon="*res://weapon/_manager.gd"
 inventory="*res://inventory/_manager.gd"
 save="*uid://bn3fayvjn6ruv"
-environment="*res://env/_manager.gd"
 net="*res://net.gd"
 loading="*uid://bhu1np4ftfnpt"
 camera="*res://camera/_manager.gd"
