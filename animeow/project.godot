@@ -22,8 +22,6 @@ boot_splash/show_image=false
 
 [autoload]
 
-weapon="*res://weapon/_manager.gd"
-inventory="*res://inventory/_manager.gd"
 save="*uid://bn3fayvjn6ruv"
 net="*res://net.gd"
 loading="*uid://bhu1np4ftfnpt"
@@ -37,7 +35,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/gitot/plugin.cfg")
+enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", "res://addons/gitot/plugin.cfg")
 
 [gui]
 

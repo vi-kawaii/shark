@@ -10,12 +10,6 @@ func game():
 
 	save.data.visits += 1
 
-	weapon.equip("1. Бита")
-	weapon.equip("2. Пистолет")
-	weapon.equip("3. Автомат")
-	weapon.equip("4. Винтовка")
-	weapon.equip("5. Граната")
-
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		net.go_offline()
