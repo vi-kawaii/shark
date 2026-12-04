@@ -1,8 +1,10 @@
 extends CharacterBody3D
 
-class_name player_manager
-
-enum MoveMode { WALK, RUN, CROUCH }
+enum MoveMode {
+	WALK,
+	RUN,
+	CROUCH,
+}
 
 @export var walk := 5.0
 @export var run := 9.0
@@ -18,16 +20,16 @@ enum MoveMode { WALK, RUN, CROUCH }
 @export var stand_camera_height := 1.6
 @export var camera_height := 1.0
 
-var crouching := false
+@export var camera: Variant
 
-var _default_height: float
-var _capsule: CapsuleShape3D
+var crouching := false
 
 var is_active: bool
 
 var idxs: Array[int]
+var _default_height: float
+var _capsule: CapsuleShape3D
 
-@export var camera: Variant
 
 func _ready() -> void:
 	#idxs = loading.append_array([
@@ -35,13 +37,14 @@ func _ready() -> void:
 	#	"res://player/test_huge2.png",
 	#	"res://player/test_huge3.png"
 	#])
-
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	_capsule = $CollisionShape3D.shape as CapsuleShape3D
 	_default_height = _capsule.height
 
 	camera.cam.make_current()
 	camera.target = self
+	camera.target_offset.y = get_camera_height(false)
+
 
 func _physics_process(delta: float) -> void:
 	_handle_crouch()
@@ -49,54 +52,29 @@ func _physics_process(delta: float) -> void:
 	_handle_vertical(delta)
 	move_and_slide()
 
-func _handle_crouch() -> void:
-	var want_crouch := Input.is_action_pressed("crouch")
-	if want_crouch == crouching:
-		return
-
-	crouching = want_crouch
-	_capsule.height = get_capsule_height(_default_height, crouching)
-	camera.cam.position.y = get_camera_height(crouching)
-
-func _handle_horizontal(delta) -> void:
-	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var direction: Vector3 = (camera.get_yaw_basis() * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-
-	if direction.length() > 0.1:
-		var s := get_speed(_current_move_mode())
-		var accel: float = acceleration if is_on_floor() else air_acceleration
-		velocity = apply_horizontal(direction, s, accel, delta)
-	elif is_on_floor():
-		velocity = apply_friction(delta)
-
-func _current_move_mode() -> MoveMode:
-	if crouching:
-		return MoveMode.CROUCH
-	if Input.is_action_pressed("sprint"):
-		return MoveMode.RUN
-	return MoveMode.WALK
 
 func get_speed(mode: MoveMode) -> float:
 	match mode:
-		MoveMode.CROUCH: return crouch_speed
-		MoveMode.RUN: return run
-		_: return walk
+		MoveMode.CROUCH:
+			return crouch_speed
+		MoveMode.RUN:
+			return run
+		_:
+			return walk
+
 
 func get_capsule_height(default_height: float, is_crouching: bool) -> float:
 	return default_height * (height_ratio if is_crouching else 1.0)
 
+
 func get_camera_height(is_crouching: bool) -> float:
 	return camera_height if is_crouching else stand_camera_height
 
-func _handle_vertical(delta) -> void:
-	if not is_on_floor():
-		velocity = apply_gravity(delta)
-	elif Input.is_action_just_pressed("jump") and not crouching:
-		velocity.y = jump_velocity
 
 func apply_gravity(delta: float) -> Vector3:
 	velocity.y -= gravity * delta
 	return velocity
+
 
 func apply_horizontal(direction: Vector3, s: float, accel: float, delta: float) -> Vector3:
 	if direction.length() > 0.1:
@@ -106,7 +84,47 @@ func apply_horizontal(direction: Vector3, s: float, accel: float, delta: float) 
 		velocity.z = move_toward(velocity.z, target.z, step)
 	return velocity
 
+
 func apply_friction(delta: float) -> Vector3:
 	velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 	velocity.z = move_toward(velocity.z, 0.0, friction * delta)
 	return velocity
+
+
+func _handle_crouch() -> void:
+	var want_crouch := Input.is_action_pressed("crouch")
+	if want_crouch == crouching:
+		return
+
+	crouching = want_crouch
+	_capsule.height = get_capsule_height(_default_height, crouching)
+	camera.target_offset.y = get_camera_height(crouching)
+
+
+func _handle_horizontal(delta) -> void:
+	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	var direction: Vector3 = (
+		camera.get_yaw_basis() * Vector3(input_dir.x, 0, input_dir.y)
+	).normalized()
+
+	if direction.length() > 0.1:
+		var s := get_speed(_current_move_mode())
+		var accel: float = acceleration if is_on_floor() else air_acceleration
+		velocity = apply_horizontal(direction, s, accel, delta)
+	elif is_on_floor():
+		velocity = apply_friction(delta)
+
+
+func _current_move_mode() -> MoveMode:
+	if crouching:
+		return MoveMode.CROUCH
+	if Input.is_action_pressed("sprint"):
+		return MoveMode.RUN
+	return MoveMode.WALK
+
+
+func _handle_vertical(delta) -> void:
+	if not is_on_floor():
+		velocity = apply_gravity(delta)
+	elif Input.is_action_just_pressed("jump") and not crouching:
+		velocity.y = jump_velocity
