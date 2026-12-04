@@ -20,8 +20,8 @@ extends Node3D
 
 @export var fov_normal := 75.0
 @export var fov_zoom := 40.0
-@export var aim_offset := Vector3(1.0, 0.8, 2.0)
-@export var aim_offset_zoom := Vector3(1.0, 0.8, -0.5)
+@export var aim_offset := Vector3(0.7, 0.3, 0.0)
+@export var aim_offset_zoom := Vector3(0.5, 0.3, 0.0)
 @export var aim_smoothness := 15.0
 
 var zoom_target := 3.0
@@ -38,7 +38,9 @@ var aim_mode := false:
 	set(x):
 		aim_mode = x
 		target_fov = fov_zoom if x else fov_normal
-		target_offset = aim_offset_zoom if x else aim_offset
+		var new_offset := aim_offset_zoom if x else aim_offset
+		target_offset.x = new_offset.x
+		target_offset.z = new_offset.z
 
 @onready var cam := $SpringArm3D/Camera3D
 @onready var spring_arm := $SpringArm3D

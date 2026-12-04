@@ -17,8 +17,8 @@ enum MoveMode {
 @export var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @export var height_ratio := 0.5
-@export var stand_camera_height := 1.6
-@export var camera_height := 1.0
+@export var stand_camera_height := 0.3
+@export var camera_height := -0.1
 
 @export var camera: Variant
 
@@ -43,6 +43,7 @@ func _ready() -> void:
 
 	camera.cam.make_current()
 	camera.target = self
+	camera.aim_mode = false
 	camera.target_offset.y = get_camera_height(false)
 
 
