@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+class_name Player
+
 enum MoveMode {
 	WALK,
 	RUN,
@@ -29,6 +31,8 @@ var is_active: bool
 var idxs: Array[int]
 var _default_height: float
 var _capsule: CapsuleShape3D
+
+var weapon: Weapon
 
 
 func _ready() -> void:

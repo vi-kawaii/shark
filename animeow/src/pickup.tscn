@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cfilmct2411dd"]
+
+[ext_resource type="Script" uid="uid://cgpm2top2daw1" path="res://src/pickup.gd" id="1_nkvo7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_56t56"]
+
+[node name="Pickup" type="Node3D" unique_id=823283979]
+script = ExtResource("1_nkvo7")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1393025885]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1786127269]
+shape = SubResource("BoxShape3D_56t56")

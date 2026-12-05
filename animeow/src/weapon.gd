@@ -1,8 +1,10 @@
 extends Node
 
+class_name Weapon
+
 var hand := weapon_file.new()
 var camera
-var inventory
+var inventory: Inventory
 
 
 func _input(e: InputEvent) -> void:
@@ -14,6 +16,14 @@ func _input(e: InputEvent) -> void:
 			fire()
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
 		camera.aim_mode = e.pressed
+
+
+func try_equip(weapon: String) -> bool:
+	if inventory.has(weapon):
+		return false
+
+	equip(weapon)
+	return true
 
 
 func equip(weapon: String):

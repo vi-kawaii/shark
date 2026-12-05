@@ -1,9 +1,9 @@
 extends Node3D
 
-@onready var environment := preload("res://environment.tscn").instantiate()
+@onready var environment := preload("res://src/environment.tscn").instantiate()
 @onready var first := preload("res://map/first.tscn").instantiate()
 
-@onready var player_rig := preload("res://player_rig.tscn").instantiate()
+@onready var player_rig := preload("res://src/player_rig.tscn").instantiate()
 
 
 func _ready() -> void:

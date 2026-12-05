@@ -1,5 +1,7 @@
 extends Node
 
+class_name Inventory
+
 signal changed
 
 var weapons: Array[String]
