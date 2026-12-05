@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="weapon_file" format=3 uid="uid://onp2hth56xfi"]
+
+[ext_resource type="Script" uid="uid://n6mcr4v742t7" path="res://src/weapon_file.gd" id="1_d3s2s"]
+
+[resource]
+script = ExtResource("1_d3s2s")
+name = "Пистолет"
+clip = 7
+damage = 23
+metadata/_custom_type_script = "uid://n6mcr4v742t7"

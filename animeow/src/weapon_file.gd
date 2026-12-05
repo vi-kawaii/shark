@@ -6,3 +6,6 @@ class_name weapon_file
 	set(x):
 		name = x
 		changed.emit()
+
+@export var clip: int
+@export var damage: int

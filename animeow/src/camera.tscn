@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dr0t6kmd8htbq"]
 
-[ext_resource type="Script" uid="uid://bnv0swoaxk4w5" path="res://camera.gd" id="1_u5kg4"]
+[ext_resource type="Script" uid="uid://bnv0swoaxk4w5" path="res://src/camera.gd" id="1_u5kg4"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_a2tma"]
 radius = 0.2

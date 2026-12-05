@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="weapon_file" format=3 uid="uid://jd1o4k6a6pnj"]
+
+[ext_resource type="Script" uid="uid://n6mcr4v742t7" path="res://src/weapon_file.gd" id="1_n2mq5"]
+
+[resource]
+script = ExtResource("1_n2mq5")
+name = "Снайперская винтовка"
+clip = 5
+damage = 77
+metadata/_custom_type_script = "uid://n6mcr4v742t7"
