@@ -1,7 +1,7 @@
 extends Control
 
-var weapon
-var inventory
+var weapon: Weapon
+var inventory: Inventory
 
 @onready var weapon_box := $MarginContainer/GridContainer/VBoxContainer2/VBoxContainer
 
@@ -13,10 +13,11 @@ func _ready():
 	update_intentory()
 
 
-func add_weapon(title: String) -> Label:
+func add_weapon(w: weapon_file) -> Label:
 	var l = Label.new()
-	l.text = title
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+	l.text = w.name
 
 	return l
 
@@ -31,10 +32,17 @@ func update_hand():
 
 
 func update_intentory():
-	for w: Label in weapon_box.get_children():
-		w.queue_free()
+	var is_all_empty = weapon.slots.all(
+		func(item):
+			return item == null,
+	)
+	if is_all_empty:
+		return
 
-	for w: String in inventory.weapons:
+	for l: Label in weapon_box.get_children():
+		l.queue_free()
+
+	for w: weapon_file in weapon.slots:
 		var l := add_weapon(w)
 		weapon_box.add_child(l)
 

@@ -10,12 +10,11 @@ extends Node3D
 func _ready() -> void:
 	weapon.inventory = inventory
 
-	weapon.equip("1. Бита")
-	weapon.equip("2. Пистолет")
-	weapon.equip("3. Автомат")
-	weapon.equip("4. Винтовка")
-	weapon.equip("5. Граната")
-
+	#weapon.equip("1. Бита")
+	#weapon.equip("2. Пистолет")
+	#weapon.equip("3. Автомат")
+	#weapon.equip("4. Винтовка")
+	#weapon.equip("5. Граната")
 	add_child(camera)
 	player.camera = camera
 	player.weapon = weapon
