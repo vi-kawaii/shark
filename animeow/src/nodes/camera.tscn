@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dr0t6kmd8htbq"]
 
-[ext_resource type="Script" uid="uid://bnv0swoaxk4w5" path="res://src/camera.gd" id="1_u5kg4"]
+[ext_resource type="Script" uid="uid://bnv0swoaxk4w5" path="res://src/nodes/camera.gd" id="1_j87qd"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_a2tma"]
 radius = 0.2
 
 [node name="Camera" type="Node3D" unique_id=1675892691]
-script = ExtResource("1_u5kg4")
+script = ExtResource("1_j87qd")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1984248722]
 shape = SubResource("SphereShape3D_a2tma")

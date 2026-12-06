@@ -1,10 +1,10 @@
 extends Node3D
 
-@onready var camera := preload("res://src/camera.tscn").instantiate()
-@onready var player: Player = preload("res://src/player.tscn").instantiate()
-@onready var inventory := preload("res://src/inventory.tscn").instantiate()
-@onready var weapon := preload("res://src/weapon.tscn").instantiate()
-@onready var hud := preload("res://src/hud.tscn").instantiate()
+@onready var camera := preload("res://src/nodes/camera.tscn").instantiate()
+@onready var player: Player = preload("res://src/nodes/player.tscn").instantiate()
+@onready var inventory := preload("res://src/nodes/inventory.tscn").instantiate()
+@onready var weapon := preload("res://src/nodes/weapon.tscn").instantiate()
+@onready var hud := preload("res://src/nodes/hud.tscn").instantiate()
 
 
 func _ready() -> void:

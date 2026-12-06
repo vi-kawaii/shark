@@ -1,5 +1,7 @@
 extends Node3D
 
+class_name Pickup
+
 @export var weapon: weapon_file
 
 
@@ -11,5 +13,5 @@ func body_entered(body: Node3D) -> void:
 	if not body is Player:
 		return
 
-	if body.weapon.try_equip(weapon):
+	if body.weapon.try_equip(weapon.name):
 		queue_free()

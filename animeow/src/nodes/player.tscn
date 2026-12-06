@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dyncm1g2jonge"]
 
-[ext_resource type="Script" uid="uid://1210eigi24ts" path="res://src/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://1210eigi24ts" path="res://src/nodes/player.gd" id="1_ob3fo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
 radius = 0.3
@@ -9,7 +9,7 @@ radius = 0.3
 radius = 0.3
 
 [node name="Player" type="CharacterBody3D" unique_id=2032812501]
-script = ExtResource("1_4flbx")
+script = ExtResource("1_ob3fo")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1362378130]
 shape = SubResource("CapsuleShape3D_rkbax")

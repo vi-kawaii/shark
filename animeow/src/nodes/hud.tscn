@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://7a05unxe01gq"]
 
-[ext_resource type="Script" uid="uid://dbko0a0vr5cvg" path="res://src/hud.gd" id="1_37p78"]
+[ext_resource type="Script" uid="uid://dbko0a0vr5cvg" path="res://src/nodes/hud.gd" id="1_aw3bt"]
 
 [node name="Hud" type="Control" unique_id=1966720226]
 layout_mode = 3
@@ -10,7 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_37p78")
+script = ExtResource("1_aw3bt")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1248809769]
 layout_mode = 1
