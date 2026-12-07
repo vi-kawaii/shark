@@ -11,6 +11,11 @@ var camera: Camera
 var inventory: Inventory
 
 
+func _ready() -> void:
+	for type: WeaponFile.Type in WeaponFile.Type.values():
+		slots[type] = null
+
+
 func _input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode >= KEY_1 and e.keycode <= KEY_1 + inventory.weapons.size() - 1:

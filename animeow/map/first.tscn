@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://cfilmct2411dd" path="res://src/nodes/pickup.tscn" id="1_2iqat"]
 [ext_resource type="Resource" uid="uid://onp2hth56xfi" path="res://weapon/pistol.tres" id="2_kayms"]
+[ext_resource type="Resource" uid="uid://dou8r8tj1k2rd" path="res://weapon/rifle.tres" id="3_e7cae"]
+[ext_resource type="Resource" uid="uid://jd1o4k6a6pnj" path="res://weapon/sniper.tres" id="4_47bew"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_p61xq"]
 size = Vector2(20, 20)
@@ -23,3 +25,11 @@ shape = SubResource("BoxShape3D_p61xq")
 [node name="Pickup" parent="." unique_id=823283979 instance=ExtResource("1_2iqat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2108092, 0.08996582, -5.151367)
 weapon = ExtResource("2_kayms")
+
+[node name="Pickup2" parent="." unique_id=583422274 instance=ExtResource("1_2iqat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.972105, 0.0899663, -2.6843867)
+weapon = ExtResource("3_e7cae")
+
+[node name="Pickup3" parent="." unique_id=187944951 instance=ExtResource("1_2iqat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68613863, 0.08996534, -6.117471)
+weapon = ExtResource("4_47bew")

@@ -17,12 +17,18 @@ func add_weapon(w: WeaponFile) -> Label:
 	var l = Label.new()
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
-	l.text = w.name
+	if not w:
+		l.text = "пусто"
+	else:
+		l.text = w.name
 
 	return l
 
 
 func update_weapon():
+	if not weapon.hand:
+		return
+
 	for w in weapon_box.get_children():
 		var clean_name = w.text.replace("[", "").replace("]", "")
 		if clean_name == weapon.hand.name:
@@ -32,13 +38,6 @@ func update_weapon():
 
 
 func update_inventory():
-	var is_all_empty = weapon.slots.values().all(
-		func(item):
-			return item == null,
-	)
-	if is_all_empty:
-		return
-
 	for l: Label in weapon_box.get_children():
 		l.queue_free()
 
