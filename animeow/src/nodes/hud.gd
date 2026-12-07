@@ -7,13 +7,13 @@ var inventory: Inventory
 
 
 func _ready():
-	weapon.hand.changed.connect(update_hand)
-	inventory.changed.connect(update_intentory)
+	weapon.changed.connect(update_weapon)
+	inventory.changed.connect(update_inventory)
 
-	update_intentory()
+	update_inventory()
 
 
-func add_weapon(w: weapon_file) -> Label:
+func add_weapon(w: WeaponFile) -> Label:
 	var l = Label.new()
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
@@ -22,7 +22,7 @@ func add_weapon(w: weapon_file) -> Label:
 	return l
 
 
-func update_hand():
+func update_weapon():
 	for w in weapon_box.get_children():
 		var clean_name = w.text.replace("[", "").replace("]", "")
 		if clean_name == weapon.hand.name:
@@ -31,8 +31,8 @@ func update_hand():
 			w.text = clean_name
 
 
-func update_intentory():
-	var is_all_empty = weapon.slots.all(
+func update_inventory():
+	var is_all_empty = weapon.slots.values().all(
 		func(item):
 			return item == null,
 	)
@@ -42,8 +42,8 @@ func update_intentory():
 	for l: Label in weapon_box.get_children():
 		l.queue_free()
 
-	for w: weapon_file in weapon.slots:
+	for w: WeaponFile in weapon.slots.values():
 		var l := add_weapon(w)
 		weapon_box.add_child(l)
 
-	update_hand()
+	update_weapon()

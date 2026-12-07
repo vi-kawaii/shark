@@ -32,10 +32,6 @@ window/size/mode=4
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", "res://addons/gitot/plugin.cfg")
-
 [gui]
 
 common/auto_focus_strategy=1

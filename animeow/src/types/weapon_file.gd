@@ -1,11 +1,14 @@
 extends Resource
 
-class_name weapon_file
+class_name WeaponFile
 
-@export var name: String:
-	set(x):
-		name = x
-		changed.emit()
+enum Type {
+	PISTOL,
+	RIFLE,
+	SNIPER,
+}
+@export var type: Type
 
+@export var name: String
 @export var clip: int
 @export var damage: int

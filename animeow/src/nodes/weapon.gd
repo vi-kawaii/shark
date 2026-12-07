@@ -2,21 +2,13 @@ extends Node
 
 class_name Weapon
 
-enum Type {
-	PISTOL,
-	RIFLE,
-	SNIPER,
-}
+signal changed
 
-var slots: Array[weapon_file]
+var slots: Dictionary
 
-var hand := weapon_file.new()
-var camera
+var hand: WeaponFile
+var camera: Camera
 var inventory: Inventory
-
-
-func _ready() -> void:
-	slots.resize(Weapon.Type.size())
 
 
 func _input(e: InputEvent) -> void:
@@ -30,7 +22,7 @@ func _input(e: InputEvent) -> void:
 		camera.aim_mode = e.pressed
 
 
-func try_equip(weapon: weapon_file) -> bool:
+func try_equip(weapon: WeaponFile) -> bool:
 	if inventory.has(weapon):
 		return false
 
@@ -38,21 +30,32 @@ func try_equip(weapon: weapon_file) -> bool:
 	return true
 
 
-func equip(weapon: weapon_file):
-	for w: weapon_file in inventory.weapons:
+func equip(weapon: WeaponFile):
+	inventory.append(weapon)
+
+	for w: WeaponFile in inventory.weapons:
 		slots[w.type] = w
 
-	inventory.append(weapon)
+	print(slots)
+
 	hand = weapon
+
+	changed.emit()
+	inventory.changed.emit()
 
 
 func unequip():
 	hand = null
+	changed.emit()
 
 
-func switch(weapon: weapon_file):
+func switch(weapon: WeaponFile):
 	hand = weapon
+	changed.emit()
 
 
 func fire():
+	if not hand:
+		return
+
 	print("fired")

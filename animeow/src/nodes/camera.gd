@@ -1,5 +1,7 @@
 extends Node3D
 
+class_name Camera
+
 @export var target: Node3D:
 	set(value):
 		target = value

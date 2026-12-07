@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="weapon_file" format=3 uid="uid://dou8r8tj1k2rd"]
+[gd_resource type="Resource" script_class="WeaponFile" format=3 uid="uid://dou8r8tj1k2rd"]
 
 [ext_resource type="Script" uid="uid://n6mcr4v742t7" path="res://src/types/weapon_file.gd" id="1_p45jb"]
 
 [resource]
 script = ExtResource("1_p45jb")
+type = 1
 name = "Штурмовая винтовка"
 clip = 15
 damage = 30

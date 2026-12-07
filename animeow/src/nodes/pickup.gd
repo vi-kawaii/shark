@@ -2,7 +2,7 @@ extends Node3D
 
 class_name Pickup
 
-@export var weapon: weapon_file
+@export var weapon: WeaponFile
 
 
 func _ready() -> void:

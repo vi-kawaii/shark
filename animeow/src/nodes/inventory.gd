@@ -4,12 +4,12 @@ class_name Inventory
 
 signal changed
 
-var weapons: Array[weapon_file]
+var weapons: Array[WeaponFile]
 
 var i: int
 
 
-func append(weapon: weapon_file):
+func append(weapon: WeaponFile):
 	if weapons.has(weapon):
 		return
 
@@ -17,12 +17,12 @@ func append(weapon: weapon_file):
 	changed.emit()
 
 
-func remove(weapon: weapon_file):
+func remove(weapon: WeaponFile):
 	weapons.erase(weapon)
 	changed.emit()
 
 
-func has(weapon: weapon_file) -> bool:
+func has(weapon: WeaponFile) -> bool:
 	return weapons.has(weapon)
 
 
@@ -33,13 +33,13 @@ func select(number: int):
 	return weapons[number]
 
 
-func next() -> weapon_file:
+func next() -> WeaponFile:
 	i += 1
 	wrapi_()
 	return weapons[i]
 
 
-func prev() -> weapon_file:
+func prev() -> WeaponFile:
 	i -= 1
 	wrapi_()
 	return weapons[i]
