@@ -1,25 +1,19 @@
 extends Node
-
 class_name Weapon
 
 signal changed
-
-var slots: Dictionary
 
 var hand: WeaponFile
 var camera: Camera
 var inventory: Inventory
 
 
-func _ready() -> void:
-	for type: WeaponFile.Type in WeaponFile.Type.values():
-		slots[type] = null
-
-
 func _input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
-		if e.keycode >= KEY_1 and e.keycode <= KEY_1 + inventory.weapons.size() - 1:
-			hand = inventory.select(e.keycode - KEY_1)
+		if e.keycode >= KEY_1 and e.keycode <= KEY_9:
+			var selected := inventory.select(e.keycode - KEY_1)
+			if selected != null:
+				switch(selected)
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 		if e.pressed:
 			fire()
@@ -27,39 +21,39 @@ func _input(e: InputEvent) -> void:
 		camera.aim_mode = e.pressed
 
 
-func try_equip(weapon: WeaponFile) -> bool:
+func try_append(weapon: WeaponFile) -> bool:
 	if inventory.has(weapon):
 		return false
 
-	equip(weapon)
+	append(weapon)
 	return true
 
 
-func equip(weapon: WeaponFile):
+func append(weapon: WeaponFile) -> void:
 	inventory.append(weapon)
 
-	for w: WeaponFile in inventory.weapons:
-		slots[w.type] = w
+	if hand == null:
+		equip(weapon)
 
-	print(slots)
 
+func equip(weapon: WeaponFile) -> void:
 	hand = weapon
-
+	inventory.append(weapon)
+	inventory.i = inventory.get_weapons().find(weapon)
 	changed.emit()
-	inventory.changed.emit()
 
 
-func unequip():
+func unequip() -> void:
 	hand = null
 	changed.emit()
 
 
-func switch(weapon: WeaponFile):
+func switch(weapon: WeaponFile) -> void:
 	hand = weapon
 	changed.emit()
 
 
-func fire():
+func fire() -> void:
 	if not hand:
 		return
 

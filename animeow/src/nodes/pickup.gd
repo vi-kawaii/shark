@@ -13,5 +13,7 @@ func body_entered(body: Node3D) -> void:
 	if not body is Player:
 		return
 
-	if body.weapon.try_equip(weapon):
+	var player = body as Player
+
+	if player.weapon.try_append(weapon):
 		queue_free()

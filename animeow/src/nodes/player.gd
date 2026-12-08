@@ -33,6 +33,7 @@ var _default_height: float
 var _capsule: CapsuleShape3D
 
 var weapon: Weapon
+var inventory: Inventory
 
 
 func _ready() -> void:

@@ -1,49 +1,70 @@
 extends Node
-
 class_name Inventory
 
 signal changed
 
-var weapons: Array[WeaponFile]
+var slots: Dictionary = { }
+var i: int = 0
 
-var i: int
+
+func _init() -> void:
+	for type: WeaponFile.Type in WeaponFile.Type.values():
+		slots[type] = null
 
 
-func append(weapon: WeaponFile):
-	if weapons.has(weapon):
+func append(weapon: WeaponFile) -> void:
+	if slots.get(weapon.type) == weapon:
 		return
 
-	weapons.append(weapon)
+	slots[weapon.type] = weapon
 	changed.emit()
 
 
-func remove(weapon: WeaponFile):
-	weapons.erase(weapon)
-	changed.emit()
+func remove(weapon: WeaponFile) -> void:
+	if slots.get(weapon.type) == weapon:
+		slots[weapon.type] = null
+		changed.emit()
 
 
 func has(weapon: WeaponFile) -> bool:
-	return weapons.has(weapon)
+	return slots.values().has(weapon)
 
 
-func select(number: int):
-	if number > weapons.size():
-		return
+func select(number: int) -> WeaponFile:
+	var types := WeaponFile.Type.values()
+	if number < 0 or number >= types.size():
+		return null
 
-	return weapons[number]
+	var selected: WeaponFile = slots[types[number]]
+	if selected == null:
+		return null
+
+	var active := get_weapons()
+	i = active.find(selected)
+	return selected
+
+
+func get_weapons() -> Array[WeaponFile]:
+	var result: Array[WeaponFile] = []
+	for type: WeaponFile.Type in WeaponFile.Type.values():
+		if slots[type] != null:
+			result.append(slots[type])
+	return result
 
 
 func next() -> WeaponFile:
-	i += 1
-	wrapi_()
-	return weapons[i]
+	var list := get_weapons()
+	if list.is_empty():
+		return null
+
+	i = wrapi(i + 1, 0, list.size())
+	return list[i]
 
 
 func prev() -> WeaponFile:
-	i -= 1
-	wrapi_()
-	return weapons[i]
+	var list := get_weapons()
+	if list.is_empty():
+		return null
 
-
-func wrapi_():
-	i = wrapi(i, 0, weapons.size())
+	i = wrapi(i - 1, 0, list.size())
+	return list[i]

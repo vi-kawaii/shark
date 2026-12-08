@@ -6,15 +6,15 @@ var inventory: Inventory
 @onready var weapon_box := $MarginContainer/GridContainer/VBoxContainer2/VBoxContainer
 
 
-func _ready():
-	weapon.changed.connect(update_weapon)
+func _ready() -> void:
 	inventory.changed.connect(update_inventory)
+	weapon.changed.connect(update_weapon)
 
 	update_inventory()
 
 
 func add_weapon(w: WeaponFile) -> Label:
-	var l = Label.new()
+	var l := Label.new()
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 	if not w:
@@ -25,23 +25,26 @@ func add_weapon(w: WeaponFile) -> Label:
 	return l
 
 
-func update_weapon():
-	if not weapon.hand:
-		return
+func update_weapon() -> void:
+	var hand_name: String = ""
+	if is_instance_valid(weapon.hand):
+		hand_name = weapon.hand.name
 
-	for w in weapon_box.get_children():
-		var clean_name = w.text.replace("[", "").replace("]", "")
-		if clean_name == weapon.hand.name:
+	for w: Label in weapon_box.get_children():
+		var clean_name := w.text.replace("[", "").replace("]", "")
+
+		if clean_name == hand_name:
 			w.text = "[{0}]".format([clean_name])
 		else:
 			w.text = clean_name
 
 
-func update_inventory():
+func update_inventory() -> void:
 	for l: Label in weapon_box.get_children():
+		weapon_box.remove_child(l)
 		l.queue_free()
 
-	for w: WeaponFile in weapon.slots.values():
+	for w: WeaponFile in inventory.slots.values():
 		var l := add_weapon(w)
 		weapon_box.add_child(l)
 

@@ -8,13 +8,15 @@ extends Node3D
 
 
 func _ready() -> void:
-	weapon.inventory = inventory
-
 	add_child(camera)
+
 	player.camera = camera
 	player.weapon = weapon
+	player.inventory = inventory
 	add_child(player)
+
 	weapon.camera = camera
+	weapon.inventory = inventory
 	add_child(weapon)
 
 	hud.weapon = weapon
