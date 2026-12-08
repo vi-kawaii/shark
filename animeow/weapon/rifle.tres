@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_p45jb")
 type = 1
-name = "Штурмовая винтовка"
+name = "Rifle"
 clip = 15
 damage = 30
 metadata/_custom_type_script = "uid://n6mcr4v742t7"

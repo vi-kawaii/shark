@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_n2mq5")
 type = 2
-name = "Снайперская винтовка"
+name = "Sniper"
 clip = 5
 damage = 77
 metadata/_custom_type_script = "uid://n6mcr4v742t7"

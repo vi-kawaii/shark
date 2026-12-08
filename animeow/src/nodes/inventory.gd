@@ -3,8 +3,8 @@ class_name Inventory
 
 signal changed
 
-var slots: Dictionary = { }
-var i: int = 0
+var slots: Dictionary
+var i: int
 
 
 func _init() -> void:

@@ -20,7 +20,7 @@ func add_weapon(w: WeaponFile) -> Label:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 	if not w:
-		l.text = "пусто"
+		l.text = "empty"
 	else:
 		l.text = w.name
 
