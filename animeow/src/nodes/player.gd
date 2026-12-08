@@ -36,7 +36,7 @@ var _capsule: CapsuleShape3D
 
 
 func _ready() -> void:
-	#idxs = loading.append_array([
+	#idxs = Loading.append_array([
 	#	"res://player/test_huge.png",
 	#	"res://player/test_huge2.png",
 	#	"res://player/test_huge3.png"
