@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dusvjpr06vwar"]
+
+[ext_resource type="Script" uid="uid://ca5h3rc7txke7" path="res://src/nodes/preview.gd" id="1_syljx"]
+[ext_resource type="Texture2D" uid="uid://c0yc57byl0140" path="res://preview/avatar.png" id="2_rgr25"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_rgr25"]
+viewport_path = NodePath("Window/SpoutViewport")
+
+[node name="Preview" type="Node2D" unique_id=748892746]
+script = ExtResource("1_syljx")
+
+[node name="Window" type="Window" parent="." unique_id=1968499152]
+oversampling_override = 1.0
+position = Vector2i(-10000, -10000)
+size = Vector2i(64, 64)
+borderless = true
+unfocusable = true
+
+[node name="SpoutViewport" type="SpoutViewport" parent="Window" unique_id=752412716]
+sender_name = "v"
+transparent_bg = true
+size = Vector2i(2000, 2000)
+render_target_update_mode = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Window/SpoutViewport" unique_id=853116606]
+texture = ExtResource("2_rgr25")
+offset = Vector2(976, 552)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=314852892]
+texture = SubResource("ViewportTexture_rgr25")
+expand_mode = 1
+stretch_mode = 5

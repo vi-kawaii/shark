@@ -1,6 +1,6 @@
 extends Resource
 
-class_name save_file
+class_name SaveFile
 
 @export var visits: int:
 	set(value):

@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bx33sp38omtn3"]
 
-[ext_resource type="Script" uid="uid://cgn7hb4iwl7pd" path="res://control_panel.gd" id="1_wwxm1"]
+[ext_resource type="Script" uid="uid://cb6jx27o844xt" path="res://src/nodes/control_panel.gd" id="1_1hftp"]
 
 [node name="ControlPanel" type="Window" unique_id=1926596265]
 oversampling_override = 1.0
 size = Vector2i(260, 220)
-script = ExtResource("1_wwxm1")
+script = ExtResource("1_1hftp")
 
 [node name="Panel" type="Panel" parent="." unique_id=456023885]
 anchors_preset = 15

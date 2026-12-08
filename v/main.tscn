@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://chnc3pujck3wv"]
 
 [ext_resource type="Script" uid="uid://4up43j3bvm4l" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bx33sp38omtn3" path="res://src/nodes/control_panel.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dusvjpr06vwar" path="res://src/nodes/preview.tscn" id="3_1bvp3"]
 
-[node name="Main" type="HBoxContainer" unique_id=1700824363]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Main" type="Node" unique_id=11038189]
 script = ExtResource("1_ig7tw")
+
+[node name="ControlPanel" parent="." unique_id=1926596265 instance=ExtResource("2_h2yge")]
+
+[node name="Preview" parent="." unique_id=748892746 instance=ExtResource("3_1bvp3")]

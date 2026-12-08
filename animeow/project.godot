@@ -21,10 +21,10 @@ boot_splash/show_image=false
 
 [autoload]
 
-save="*uid://bn3fayvjn6ruv"
-net="*res://src/autoload/net.gd"
-loading="*uid://bhu1np4ftfnpt"
-map="*res://src/autoload/map.gd"
+Save="*uid://bn3fayvjn6ruv"
+Net="*res://src/autoload/net.gd"
+Loading="*uid://bhu1np4ftfnpt"
+Map="*res://src/autoload/map.gd"
 
 [display]
 

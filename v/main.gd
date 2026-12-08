@@ -2,9 +2,11 @@ extends Node
 
 var is_hidden: bool = false
 
+
 func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 	game()
+
 
 func toggle_tray_window() -> void:
 	is_hidden = !is_hidden
@@ -14,23 +16,26 @@ func toggle_tray_window() -> void:
 		NativeTray.show_window()
 		get_window().grab_focus()
 
+
 func game() -> void:
 	print("hi world, its shark 🦈")
-	print("shark visits = ", save.data.visits)
+	print("shark visits = ", Save.data.visits)
 
-	save.data.visits += 1
+	Save.data.visits += 1
 
-	var icon = preload("res://assets/avatar.png").get_image()
+	var icon = preload("res://preview/avatar.png").get_image()
 	NativeTray.init_tray("My Game", icon)
 
 	is_hidden = true
 	await get_tree().process_frame
 	NativeTray.hide_window()
 
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		save.write()
+		Save.write()
 		get_tree().quit()
+
 
 func close_game() -> void:
 	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)

@@ -18,9 +18,7 @@ boot_splash/show_image=false
 
 [autoload]
 
-save="*uid://dhsfjlto7r56w"
-control_panel="*uid://bx33sp38omtn3"
-preview="*uid://dusvjpr06vwar"
+Save="*uid://88rbsjxdhmt6"
 
 [display]
 

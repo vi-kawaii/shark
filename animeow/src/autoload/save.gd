@@ -1,6 +1,6 @@
 extends Node
 
-const SAVE_PATH := "user://SaveFile.tres"
+const SAVE_PATH := "user://save_file.tres"
 
 var data := SaveFile.new()
 
