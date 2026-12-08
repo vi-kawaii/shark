@@ -4,8 +4,9 @@ class_name Weapon
 signal changed
 
 var hand: WeaponFile
-var camera: Camera
-var inventory: Inventory
+
+@export var camera: Camera
+@export var inventory: Inventory
 
 
 func _input(e: InputEvent) -> void:

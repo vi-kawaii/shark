@@ -22,7 +22,9 @@ enum MoveMode {
 @export var stand_camera_height := 0.3
 @export var camera_height := -0.1
 
-@export var camera: Variant
+@export var camera: Camera
+@export var weapon: Weapon
+@export var inventory: Inventory
 
 var crouching := false
 
@@ -31,9 +33,6 @@ var is_active: bool
 var idxs: Array[int]
 var _default_height: float
 var _capsule: CapsuleShape3D
-
-var weapon: Weapon
-var inventory: Inventory
 
 
 func _ready() -> void:
@@ -47,7 +46,6 @@ func _ready() -> void:
 	_default_height = _capsule.height
 
 	camera.cam.make_current()
-	camera.target = self
 	camera.aim_mode = false
 	camera.target_offset.y = get_camera_height(false)
 

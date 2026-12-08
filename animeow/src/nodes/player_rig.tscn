@@ -1,6 +1,27 @@
 [gd_scene format=3 uid="uid://tiqd03ge4w30"]
 
-[ext_resource type="Script" uid="uid://nuplg26vvd2o" path="res://src/nodes/player_rig.gd" id="1_ylavx"]
+[ext_resource type="PackedScene" uid="uid://dr0t6kmd8htbq" path="res://src/nodes/camera.tscn" id="2_4omgo"]
+[ext_resource type="PackedScene" uid="uid://dyncm1g2jonge" path="res://src/nodes/player.tscn" id="3_qggub"]
+[ext_resource type="PackedScene" uid="uid://dmt37iqpy1pjx" path="res://src/nodes/inventory.tscn" id="4_73j1p"]
+[ext_resource type="PackedScene" uid="uid://bmcsd5sm4j7fn" path="res://src/nodes/weapon.tscn" id="5_yhi1t"]
+[ext_resource type="PackedScene" uid="uid://7a05unxe01gq" path="res://src/nodes/hud.tscn" id="6_uv26x"]
 
 [node name="PlayerRig" type="Node3D" unique_id=395445697]
-script = ExtResource("1_ylavx")
+
+[node name="Camera" parent="." unique_id=1675892691 node_paths=PackedStringArray("target") instance=ExtResource("2_4omgo")]
+target = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=2032812501 node_paths=PackedStringArray("camera", "weapon", "inventory") instance=ExtResource("3_qggub")]
+camera = NodePath("../Camera")
+weapon = NodePath("../Weapon")
+inventory = NodePath("../Inventory")
+
+[node name="Inventory" parent="." unique_id=1530854544 instance=ExtResource("4_73j1p")]
+
+[node name="Weapon" parent="." unique_id=65988331 node_paths=PackedStringArray("camera", "inventory") instance=ExtResource("5_yhi1t")]
+camera = NodePath("../Camera")
+inventory = NodePath("../Inventory")
+
+[node name="Hud" parent="." unique_id=1966720226 node_paths=PackedStringArray("weapon", "inventory") instance=ExtResource("6_uv26x")]
+weapon = NodePath("../Weapon")
+inventory = NodePath("../Inventory")

@@ -1,7 +1,9 @@
 extends Control
 
-var weapon: Weapon
-var inventory: Inventory
+class_name Hud
+
+@export var weapon: Weapon
+@export var inventory: Inventory
 
 @onready var weapon_box := $MarginContainer/GridContainer/VBoxContainer2/VBoxContainer
 
