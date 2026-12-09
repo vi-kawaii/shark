@@ -7,7 +7,18 @@ var _bg_window: Window
 
 
 func _ready() -> void:
+	sprite = $Window/SpoutViewport/Sprite2D
+	_base_pos = sprite.position
+
+	_bg_window = $Window
+	remove_child(_bg_window)
+	get_tree().root.add_child.call_deferred(_bg_window)
+
+	await get_tree().process_frame
+
+	$TextureRect.texture = _bg_window.get_node("SpoutViewport").get_texture()
 	$TextureRect.size = get_viewport_rect().size
+
 	start_breathe(21.0, 1.5)
 
 
@@ -25,6 +36,7 @@ func start_breathe(offset_y: float = 21.0, half_duration: float = 1.5) -> void:
 func stop_breathe() -> void:
 	if _breathe_tween and _breathe_tween.is_valid():
 		_breathe_tween.kill()
+
 	if sprite:
 		sprite.position = _base_pos
 
