@@ -3,9 +3,6 @@
 [ext_resource type="Script" uid="uid://ca5h3rc7txke7" path="res://src/nodes/preview.gd" id="1_syljx"]
 [ext_resource type="Texture2D" uid="uid://c0yc57byl0140" path="res://preview/avatar.png" id="2_rgr25"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_rgr25"]
-viewport_path = NodePath("Window/SpoutViewport")
-
 [node name="Preview" type="Node2D" unique_id=748892746]
 script = ExtResource("1_syljx")
 
@@ -27,6 +24,5 @@ texture = ExtResource("2_rgr25")
 offset = Vector2(976, 552)
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=314852892]
-texture = SubResource("ViewportTexture_rgr25")
 expand_mode = 1
 stretch_mode = 5
