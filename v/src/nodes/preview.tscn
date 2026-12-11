@@ -11,7 +11,10 @@ oversampling_override = 1.0
 position = Vector2i(-10000, -10000)
 size = Vector2i(64, 64)
 borderless = true
+transparent = true
 unfocusable = true
+popup_window = true
+transparent_bg = true
 
 [node name="SpoutViewport" type="SpoutViewport" parent="Window" unique_id=752412716]
 sender_name = "v"

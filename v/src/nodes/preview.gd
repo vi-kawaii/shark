@@ -10,6 +10,7 @@ func _ready() -> void:
 	tree_exiting.connect(bg_window.queue_free)
 
 	await get_tree().process_frame
+	bg_window.position = Vector2i(-10000, -10000)
 
 	$TextureRect.texture = bg_window.get_node("SpoutViewport").get_texture()
 	$TextureRect.size = get_viewport_rect().size
