@@ -15,6 +15,7 @@ name = "Pistol"
 clip = 7
 damage = 23
 ammo = 28
+reload_time = 1.5
 metadata/_custom_type_script = "uid://n6mcr4v742t7"
 
 [sub_resource type="Resource" id="Resource_easta"]
@@ -24,6 +25,7 @@ name = "Rifle"
 clip = 15
 damage = 30
 ammo = 45
+reload_time = 2.2
 metadata/_custom_type_script = "uid://n6mcr4v742t7"
 
 [sub_resource type="Resource" id="Resource_2hpe2"]
@@ -33,6 +35,7 @@ name = "Sniper"
 clip = 5
 damage = 77
 ammo = 10
+reload_time = 3.0
 metadata/_custom_type_script = "uid://n6mcr4v742t7"
 
 [node name="First" type="Node3D" unique_id=791302935]

@@ -14,3 +14,5 @@ enum Type {
 @export var damage: int
 
 @export var ammo: int
+
+@export var reload_time: float

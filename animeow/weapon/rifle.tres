@@ -8,4 +8,5 @@ type = 1
 name = "Rifle"
 clip = 15
 damage = 30
+reload_time = 2.2
 metadata/_custom_type_script = "uid://n6mcr4v742t7"

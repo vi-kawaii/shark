@@ -13,6 +13,7 @@ func _ready() -> void:
 	inventory.changed.connect(update_inventory)
 	weapon.changed.connect(update_weapon)
 	weapon.fired.connect(update_ammo)
+	weapon.reload_finished.connect(update_ammo)
 
 	update_inventory()
 	update_weapon()
@@ -72,9 +73,8 @@ func update_ammo() -> void:
 		ammo_label.text = "{}/{}".format([0, 0], "{}")
 		return
 
-	@warning_ignore("integer_division")
-	var reserve_clips: int = (ammo - 1) / clip
-	var reserve: int = reserve_clips * clip
-	var in_clip: int = ammo - reserve
+	var spent: int = weapon.spent_by_weapon.get(weapon.hand, 0)
+	var in_clip: int = mini(clip - spent, ammo)
+	var reserve: int = ammo - in_clip
 
 	ammo_label.text = "{}/{}".format([reserve, in_clip], "{}")

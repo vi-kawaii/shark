@@ -7,4 +7,5 @@ script = ExtResource("1_d3s2s")
 name = "Pistol"
 clip = 7
 damage = 23
+reload_time = 1.5
 metadata/_custom_type_script = "uid://n6mcr4v742t7"
