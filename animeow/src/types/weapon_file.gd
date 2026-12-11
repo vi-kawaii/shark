@@ -12,3 +12,5 @@ enum Type {
 @export var name: String
 @export var clip: int
 @export var damage: int
+
+@export var ammo: int

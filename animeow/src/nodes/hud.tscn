@@ -65,7 +65,7 @@ layout_mode = 2
 
 [node name="Label2" type="Label" parent="MarginContainer/GridContainer/VBoxContainer2" unique_id=1537585395]
 layout_mode = 2
-text = "Патроны: 30 / 120"
+text = "0/0"
 horizontal_alignment = 2
 
 [node name="Crosshair" type="Control" parent="." unique_id=103443255]

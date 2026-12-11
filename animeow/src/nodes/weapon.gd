@@ -2,6 +2,7 @@ extends Node
 class_name Weapon
 
 signal changed
+signal fired
 
 var hand: WeaponFile
 
@@ -58,4 +59,7 @@ func fire() -> void:
 	if not hand:
 		return
 
-	print("fired")
+	hand.ammo -= 1
+	hand.ammo = max(0, hand.ammo)
+
+	fired.emit()

@@ -8,4 +8,5 @@ type = 2
 name = "Sniper"
 clip = 5
 damage = 77
+ammo = 10
 metadata/_custom_type_script = "uid://n6mcr4v742t7"

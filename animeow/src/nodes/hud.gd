@@ -6,13 +6,17 @@ class_name Hud
 @export var inventory: Inventory
 
 @onready var weapon_box := $MarginContainer/GridContainer/VBoxContainer2/VBoxContainer
+@onready var ammo_label := $MarginContainer/GridContainer/VBoxContainer2/Label2
 
 
 func _ready() -> void:
 	inventory.changed.connect(update_inventory)
 	weapon.changed.connect(update_weapon)
+	weapon.fired.connect(update_ammo)
 
 	update_inventory()
+	update_weapon()
+	update_ammo()
 
 
 func add_weapon(w: WeaponFile) -> Label:
@@ -40,6 +44,8 @@ func update_weapon() -> void:
 		else:
 			w.text = clean_name
 
+	update_ammo()
+
 
 func update_inventory() -> void:
 	for l: Label in weapon_box.get_children():
@@ -51,3 +57,24 @@ func update_inventory() -> void:
 		weapon_box.add_child(l)
 
 	update_weapon()
+	update_ammo()
+
+
+func update_ammo() -> void:
+	if not is_instance_valid(weapon.hand):
+		ammo_label.text = ""
+		return
+
+	var ammo: int = weapon.hand.ammo
+	var clip: int = weapon.hand.clip
+
+	if ammo <= 0 or clip <= 0:
+		ammo_label.text = "{}/{}".format([0, 0], "{}")
+		return
+
+	@warning_ignore("integer_division")
+	var reserve_clips: int = (ammo - 1) / clip
+	var reserve: int = reserve_clips * clip
+	var in_clip: int = ammo - reserve
+
+	ammo_label.text = "{}/{}".format([reserve, in_clip], "{}")
