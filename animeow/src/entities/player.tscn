@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dyncm1g2jonge"]
 
-[ext_resource type="Script" uid="uid://1210eigi24ts" path="res://src/nodes/player.gd" id="1_ob3fo"]
+[ext_resource type="Script" path="res://src/entities/player.gd" id="1_ob3fo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
 radius = 0.3

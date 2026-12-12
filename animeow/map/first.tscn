@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6tdtqptpcjyt"]
 
-[ext_resource type="PackedScene" uid="uid://cfilmct2411dd" path="res://src/nodes/pickup.tscn" id="1_2iqat"]
+[ext_resource type="PackedScene" uid="uid://cfilmct2411dd" path="res://src/entities/pickup.tscn" id="1_2iqat"]
 [ext_resource type="Script" uid="uid://n6mcr4v742t7" path="res://src/types/weapon_file.gd" id="2_kayms"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_p61xq"]
