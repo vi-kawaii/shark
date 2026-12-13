@@ -62,19 +62,8 @@ func update_inventory() -> void:
 
 
 func update_ammo() -> void:
-	if not is_instance_valid(weapon.hand):
+	if not weapon.hand:
 		ammo_label.text = ""
 		return
 
-	var ammo: int = weapon.hand.ammo
-	var clip: int = weapon.hand.clip
-
-	if ammo <= 0 or clip <= 0:
-		ammo_label.text = "{}/{}".format([0, 0], "{}")
-		return
-
-	var spent: int = weapon.spent_by_weapon.get(weapon.hand, 0)
-	var in_clip: int = mini(clip - spent, ammo)
-	var reserve: int = ammo - in_clip
-
-	ammo_label.text = "{}/{}".format([reserve, in_clip], "{}")
+	ammo_label.text = "{0}/{1}".format([weapon.get_reserve(), weapon.get_in_clip()])

@@ -63,37 +63,42 @@ func switch(weapon: WeaponFile) -> void:
 
 
 func fire() -> void:
-	if not hand or is_reloading:
-		return
-
-	if hand.ammo <= 0:
+	if not hand or is_reloading or hand.ammo <= 0:
 		return
 
 	hand.ammo -= 1
-	var spent: int = spent_by_weapon.get(hand, 0) + 1
-	spent_by_weapon[hand] = spent
+	set_spent(get_spent() + 1)
+
 	fired.emit()
 
-	if spent >= hand.clip and hand.ammo > 0:
+	if hand.clip <= get_spent():
 		reload()
 
 
 func reload() -> void:
-	if not hand or is_reloading:
-		return
-
-	var spent: int = spent_by_weapon.get(hand, 0)
-	var in_clip: int = hand.clip - spent
-
-	if spent == 0 or hand.ammo <= in_clip:
+	if not hand or is_reloading or not get_spent() or hand.ammo <= get_in_clip():
 		return
 
 	is_reloading = true
-	var current_hand = hand
 	await get_tree().create_timer(hand.reload_time).timeout
-
-	if hand == current_hand:
-		spent_by_weapon[current_hand] = 0
-
 	is_reloading = false
+	set_spent(0)
+
 	reload_finished.emit()
+
+
+func get_spent() -> int:
+	return spent_by_weapon.get(hand, 0)
+
+
+func set_spent(spent: int) -> void:
+	spent_by_weapon[hand] = spent
+
+
+func get_reserve() -> int:
+	return hand.ammo - get_in_clip()
+
+
+func get_in_clip() -> int:
+	var spent = get_spent()
+	return mini(hand.clip - spent, hand.ammo)
