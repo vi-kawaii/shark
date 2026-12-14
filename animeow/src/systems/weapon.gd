@@ -76,7 +76,7 @@ func fire() -> void:
 
 	fired.emit()
 
-	if hand.clip <= hand.spent:
+	if hand.clip_empty:
 		reload()
 
 

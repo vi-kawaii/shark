@@ -34,3 +34,7 @@ enum Type {
 @export var no_reserve: bool:
 	get():
 		return reserve <= 0
+
+@export var clip_empty: bool:
+	get():
+		return spent >= clip
