@@ -16,3 +16,21 @@ enum Type {
 @export var ammo: int
 
 @export var reload_time: float
+
+@export var spent: int
+
+@export var reserve: int:
+	get():
+		return ammo - in_clip
+
+@export var in_clip: int:
+	get():
+		return min(clip - spent, ammo)
+
+@export var no_ammo: bool:
+	get():
+		return ammo <= 0
+
+@export var no_reserve: bool:
+	get():
+		return reserve <= 0

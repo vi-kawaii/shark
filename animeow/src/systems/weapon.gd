@@ -7,8 +7,7 @@ signal reload_finished
 
 var hand: WeaponFile
 
-var is_reloading := false
-var spent_by_weapon: Dictionary = { }
+var reloading := false
 
 @export var camera: Camera
 @export var inventory: Inventory
@@ -57,48 +56,50 @@ func unequip() -> void:
 
 
 func switch(weapon: WeaponFile) -> void:
-	is_reloading = false
+	reloading = false
 	hand = weapon
 	changed.emit()
 
 
 func fire() -> void:
-	if not hand or is_reloading or hand.ammo <= 0:
+	if not hand:
+		return
+
+	if reloading:
+		return
+
+	if hand.no_ammo:
 		return
 
 	hand.ammo -= 1
-	set_spent(get_spent() + 1)
+	hand.spent += 1
 
 	fired.emit()
 
-	if hand.clip <= get_spent():
+	if hand.clip <= hand.spent:
 		reload()
 
 
 func reload() -> void:
-	if not hand or is_reloading or not get_spent() or hand.ammo <= get_in_clip():
+	if not hand:
 		return
 
-	is_reloading = true
+	if reloading:
+		return
+
+	if hand.no_ammo:
+		return
+
+	if not hand.spent:
+		return
+
+	if hand.no_reserve:
+		return
+
+	hand.spent = 0
+
+	reloading = true
 	await get_tree().create_timer(hand.reload_time).timeout
-	is_reloading = false
-	set_spent(0)
+	reloading = false
 
 	reload_finished.emit()
-
-
-func get_spent() -> int:
-	return spent_by_weapon.get(hand, 0)
-
-
-func set_spent(spent: int) -> void:
-	spent_by_weapon[hand] = spent
-
-
-func get_reserve() -> int:
-	return hand.ammo - get_in_clip()
-
-
-func get_in_clip() -> int:
-	var spent = get_spent()
-	return mini(hand.clip - spent, hand.ammo)

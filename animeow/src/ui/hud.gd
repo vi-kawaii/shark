@@ -66,4 +66,4 @@ func update_ammo() -> void:
 		ammo_label.text = ""
 		return
 
-	ammo_label.text = "{0}/{1}".format([weapon.get_reserve(), weapon.get_in_clip()])
+	ammo_label.text = "{0}/{1}".format([weapon.hand.reserve, weapon.hand.in_clip])
