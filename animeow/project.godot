@@ -8,6 +8,11 @@
 
 config_version=5
 
+[layer_names]
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="pickup"
+
 [application]
 
 config/name="animeow"

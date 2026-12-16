@@ -4,13 +4,24 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wbedd"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_pickup"]
+size = Vector3(0.5576172, 0.17993164, 0.607666)
+
 [sub_resource type="BoxMesh" id="BoxMesh_nkvo7"]
 size = Vector3(0.5576172, 0.17993164, 0.607666)
 
-[node name="Pickup" type="Node3D" unique_id=823283979]
+[node name="Pickup" type="RigidBody3D" unique_id=823283979]
+lock_rotation = true
+collision_layer = 4
+collision_mask = 1
 script = ExtResource("1_fdjok")
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_pickup")
+
 [node name="Area3D" type="Area3D" parent="." unique_id=1393025885]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1786127269]
 shape = SubResource("SphereShape3D_wbedd")
