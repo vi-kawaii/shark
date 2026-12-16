@@ -8,11 +8,6 @@
 
 config_version=5
 
-[layer_names]
-3d_physics/layer_1="world"
-3d_physics/layer_2="player"
-3d_physics/layer_3="pickup"
-
 [application]
 
 config/name="animeow"
@@ -200,6 +195,12 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 locale/locale_filter_mode=0
 locale/country_filter=["RU"]
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="pickup"
 
 [physics]
 

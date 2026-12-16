@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cfilmct2411dd" path="res://src/entities/pickup.tscn" id="1_2iqat"]
 [ext_resource type="Script" uid="uid://n6mcr4v742t7" path="res://src/types/weapon_file.gd" id="2_kayms"]
+[ext_resource type="PackedScene" path="res://src/nodes/npc_rig.tscn" id="3_fh3y6"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_p61xq"]
 size = Vector2(20, 20)
@@ -60,3 +61,12 @@ weapon = SubResource("Resource_easta")
 [node name="Pickup3" parent="." unique_id=187944951 instance=ExtResource("1_2iqat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68613863, 0.08996534, -6.117471)
 weapon = SubResource("Resource_2hpe2")
+
+[node name="NpcRig" parent="." unique_id=857597594 instance=ExtResource("3_fh3y6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.725978, 1.0000005, -6.577991)
+
+[node name="NpcRig2" parent="." unique_id=812871256 instance=ExtResource("3_fh3y6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.704785, 1, -4.985933)
+
+[node name="NpcRig3" parent="." unique_id=667054432 instance=ExtResource("3_fh3y6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9807434, 0.9999995, -1.9249558)
