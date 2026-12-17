@@ -9,23 +9,7 @@ var hand: WeaponFile
 
 var reloading := false
 
-@export var camera: Camera
 @export var inventory: Inventory
-
-
-func _input(e: InputEvent) -> void:
-	if e is InputEventKey and e.pressed and not e.echo:
-		if e.keycode >= KEY_1 and e.keycode <= KEY_9:
-			var selected := inventory.select(e.keycode - KEY_1)
-			if selected != null:
-				switch(selected)
-		elif e.keycode == KEY_R:
-			reload()
-	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
-		if e.pressed:
-			fire()
-	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
-		camera.aim_mode = e.pressed
 
 
 func try_append(weapon: WeaponFile) -> bool:
@@ -61,7 +45,7 @@ func switch(weapon: WeaponFile) -> void:
 	changed.emit()
 
 
-func fire() -> void:
+func fire(aim_context: AimContext) -> void:
 	if not hand:
 		return
 
@@ -78,6 +62,8 @@ func fire() -> void:
 
 	if hand.clip_empty:
 		reload()
+
+	print(aim_context)
 
 
 func reload() -> void:

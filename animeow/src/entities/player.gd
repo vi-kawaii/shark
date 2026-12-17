@@ -57,6 +57,22 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
+func _input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo:
+		if e.keycode >= KEY_1 and e.keycode <= KEY_9:
+			var selected := inventory.select(e.keycode - KEY_1)
+			if selected != null:
+				weapon.switch(selected)
+		elif e.keycode == KEY_R:
+			weapon.reload()
+	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+		if e.pressed:
+			var aim_context = AimContext.new()
+			weapon.fire(aim_context)
+	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
+		camera.aim_mode = e.pressed
+
+
 func get_speed(mode: MoveMode) -> float:
 	match mode:
 		MoveMode.CROUCH:
@@ -107,9 +123,7 @@ func _handle_crouch() -> void:
 
 func _handle_horizontal(delta) -> void:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var direction: Vector3 = (
-		camera.get_yaw_basis() * Vector3(input_dir.x, 0, input_dir.y)
-	).normalized()
+	var direction: Vector3 = (camera.get_yaw_basis() * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 
 	if direction.length() > 0.1:
 		var s := get_speed(_current_move_mode())
