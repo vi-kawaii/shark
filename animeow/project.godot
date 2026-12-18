@@ -25,6 +25,7 @@ Save="*uid://bn3fayvjn6ruv"
 Net="*res://src/autoload/net.gd"
 Loading="*uid://bhu1np4ftfnpt"
 Map="*res://src/autoload/map.gd"
+Aim="*res://src/autoload/aim.gd"
 
 [display]
 

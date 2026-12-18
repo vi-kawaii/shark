@@ -67,8 +67,12 @@ func _input(e: InputEvent) -> void:
 			weapon.reload()
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 		if e.pressed:
-			var aim_context = AimContext.new()
-			weapon.fire(aim_context)
+			var gun_marker: Marker3D
+			var from := gun_marker.global_position
+			var to: Vector3 = camera.cam.global_position - camera.cam.global_basis.z * 100.0
+			var player_from: Vector3 = camera.cam.global_position
+			if Aim.check(from, to, player_from):
+				weapon.fire()
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
 		camera.aim_mode = e.pressed
 

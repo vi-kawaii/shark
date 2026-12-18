@@ -45,7 +45,7 @@ func switch(weapon: WeaponFile) -> void:
 	changed.emit()
 
 
-func fire(aim_context: AimContext) -> void:
+func fire() -> void:
 	if not hand:
 		return
 
@@ -62,8 +62,6 @@ func fire(aim_context: AimContext) -> void:
 
 	if hand.clip_empty:
 		reload()
-
-	print(aim_context)
 
 
 func reload() -> void:
