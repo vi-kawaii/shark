@@ -67,8 +67,7 @@ func _input(e: InputEvent) -> void:
 			weapon.reload()
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 		if e.pressed:
-			var gun_marker: Marker3D
-			var from := gun_marker.global_position
+			var from: Vector3 = $Marker3D.global_position
 			var to: Vector3 = camera.cam.global_position - camera.cam.global_basis.z * 100.0
 			var player_from: Vector3 = camera.cam.global_position
 			if Aim.check(from, to, player_from):

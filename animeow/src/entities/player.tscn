@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dyncm1g2jonge"]
 
-[ext_resource type="Script" path="res://src/entities/player.gd" id="1_ob3fo"]
+[ext_resource type="Script" uid="uid://docdoi6e16xia" path="res://src/entities/player.gd" id="1_ob3fo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rkbax"]
 radius = 0.3
@@ -18,3 +18,6 @@ shape = SubResource("CapsuleShape3D_rkbax")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1779498655]
 mesh = SubResource("CapsuleMesh_oul6g")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1538939935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
