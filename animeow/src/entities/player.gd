@@ -23,8 +23,6 @@ enum MoveMode {
 @export var camera_height := -0.1
 
 @export var camera: Camera
-@export var weapon: Weapon
-@export var inventory: Inventory
 
 var crouching := false
 

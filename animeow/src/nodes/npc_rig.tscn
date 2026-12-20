@@ -3,14 +3,18 @@
 [ext_resource type="PackedScene" path="res://src/entities/npc.tscn" id="npc"]
 [ext_resource type="PackedScene" path="res://src/systems/inventory.tscn" id="inventory"]
 [ext_resource type="PackedScene" path="res://src/systems/weapon.tscn" id="weapon"]
+[ext_resource type="PackedScene" path="res://src/systems/stats.tscn" id="stats"]
 
 [node name="NpcRig" type="Node3D"]
 
-[node name="Npc" parent="." node_paths=PackedStringArray("weapon", "inventory") instance=ExtResource("npc")]
+[node name="Npc" parent="." node_paths=PackedStringArray("weapon", "inventory", "stats") instance=ExtResource("npc")]
 weapon = NodePath("../Weapon")
 inventory = NodePath("../Inventory")
+stats = NodePath("../Stats")
 
 [node name="Inventory" parent="." instance=ExtResource("inventory")]
 
 [node name="Weapon" parent="." node_paths=PackedStringArray("inventory") instance=ExtResource("weapon")]
 inventory = NodePath("../Inventory")
+
+[node name="Stats" parent="." instance=ExtResource("stats")]
