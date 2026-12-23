@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://src/systems/stats.tscn" id="stats"]
 
 [node name="PlayerRig" type="Node3D" unique_id=395445697]
+[node name="Stats" parent="." instance=ExtResource("stats")]
 
 [node name="Camera" parent="." unique_id=1675892691 node_paths=PackedStringArray("target") instance=ExtResource("2_4omgo")]
 target = NodePath("../Player")
@@ -23,8 +24,7 @@ stats = NodePath("../Stats")
 [node name="Weapon" parent="." unique_id=65988331 node_paths=PackedStringArray("inventory") instance=ExtResource("5_yhi1t")]
 inventory = NodePath("../Inventory")
 
-[node name="Hud" parent="." unique_id=1966720226 node_paths=PackedStringArray("weapon", "inventory") instance=ExtResource("6_uv26x")]
+[node name="Hud" parent="." unique_id=1966720226 node_paths=PackedStringArray("weapon", "inventory", "stats") instance=ExtResource("6_uv26x")]
 weapon = NodePath("../Weapon")
 inventory = NodePath("../Inventory")
-
-[node name="Stats" parent="." instance=ExtResource("stats")]
+stats = NodePath("../Stats")

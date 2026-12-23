@@ -64,11 +64,10 @@ func _input(e: InputEvent) -> void:
 		elif e.keycode == KEY_R:
 			weapon.reload()
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
-		if e.pressed:
-			var from := $Marker3D.global_position as Vector3
-			var to := camera.cam.global_position - camera.cam.global_basis.z * 100.0 as Vector3
-			if Aim.hit(from, to):
-				weapon.fire()
+		if e.pressed and weapon.hand:
+			weapon.fire()
+			if Aim.hit_with_camera(camera, $Marker3D):
+				Aim.victim.stats.dmg(weapon.hand.damage)
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
 		camera.aim_mode = e.pressed
 

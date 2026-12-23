@@ -3,6 +3,7 @@ extends Node
 class_name Stats
 
 signal dead
+signal changed
 
 var hp := 100
 var heal_timer := Timer.new()
@@ -31,7 +32,9 @@ func _init() -> void:
 			if stamina < 0:
 				stamina = 0
 
-				dmg(),
+				dmg()
+
+			changed.emit(),
 	)
 	stamina_plus.timeout.connect(
 		func():
@@ -40,7 +43,9 @@ func _init() -> void:
 			if stamina > 100:
 				stamina = 100
 
-				stamina_plus.stop(),
+				stamina_plus.stop()
+
+			changed.emit(),
 	)
 
 
@@ -56,6 +61,8 @@ func dmg(x: int = 1) -> void:
 
 		dead.emit()
 
+	changed.emit()
+
 
 func heal(x: int) -> void:
 	hp += x
@@ -65,9 +72,13 @@ func heal(x: int) -> void:
 
 		heal_timer.stop()
 
+	changed.emit()
+
 
 func restore_armor(x: int) -> void:
 	armor += x
 
 	if armor > 100:
 		armor = 100
+
+	changed.emit()

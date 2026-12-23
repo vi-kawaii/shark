@@ -4,9 +4,12 @@ class_name Hud
 
 @export var weapon: Weapon
 @export var inventory: Inventory
+@export var stats: Stats
 
 @onready var weapon_box := $MarginContainer/GridContainer/VBoxContainer2/VBoxContainer
 @onready var ammo_label := $MarginContainer/GridContainer/VBoxContainer2/Label2
+@onready var hp_label := $MarginContainer/GridContainer/VBoxContainer/Label
+@onready var armor_label := $MarginContainer/GridContainer/VBoxContainer/Label2
 
 
 func _ready() -> void:
@@ -14,10 +17,12 @@ func _ready() -> void:
 	weapon.changed.connect(update_weapon)
 	weapon.fired.connect(update_ammo)
 	weapon.reload_finished.connect(update_ammo)
+	stats.changed.connect(update_stats)
 
 	update_inventory()
 	update_weapon()
 	update_ammo()
+	update_stats()
 
 
 func add_weapon(w: WeaponFile) -> Label:
@@ -67,3 +72,8 @@ func update_ammo() -> void:
 		return
 
 	ammo_label.text = "{0}/{1}".format([weapon.hand.reserve, weapon.hand.in_clip])
+
+
+func update_stats() -> void:
+	hp_label.text = "Здоровье: {0}".format([stats.hp])
+	armor_label.text = "Броня: {0}".format([stats.armor])
