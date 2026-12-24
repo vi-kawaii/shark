@@ -13,7 +13,7 @@
 [node name="Camera" parent="." unique_id=1675892691 node_paths=PackedStringArray("target") instance=ExtResource("2_4omgo")]
 target = NodePath("../Player")
 
-[node name="Player" parent="." unique_id=2032812501 node_paths=PackedStringArray("camera", "weapon", "inventory", "stats") instance=ExtResource("3_qggub")]
+[node name="Player" parent="." node_paths=PackedStringArray("camera", "weapon", "inventory", "stats") instance=ExtResource("3_qggub")]
 camera = NodePath("../Camera")
 weapon = NodePath("../Weapon")
 inventory = NodePath("../Inventory")

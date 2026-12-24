@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bylesavn8swiy"]
 
-[ext_resource type="Script" path="res://src/ui/overhead.gd" id="script"]
+[ext_resource type="Script" uid="uid://di1jogleju5m5" path="res://src/ui/overhead.gd" id="script"]
 
-[node name="Overhead" type="Control"]
+[node name="Overhead" type="Control" unique_id=1495179357]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,3 +10,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("script")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1121083115]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=764806631]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=128044960]
+layout_mode = 2

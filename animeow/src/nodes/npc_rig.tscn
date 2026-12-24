@@ -1,20 +1,20 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://0xvi4y8usen1"]
 
+[ext_resource type="PackedScene" uid="uid://dmt37iqpy1pjx" path="res://src/systems/inventory.tscn" id="inventory"]
 [ext_resource type="PackedScene" path="res://src/entities/npc.tscn" id="npc"]
-[ext_resource type="PackedScene" path="res://src/systems/inventory.tscn" id="inventory"]
-[ext_resource type="PackedScene" path="res://src/systems/weapon.tscn" id="weapon"]
 [ext_resource type="PackedScene" path="res://src/systems/stats.tscn" id="stats"]
+[ext_resource type="PackedScene" uid="uid://bmcsd5sm4j7fn" path="res://src/systems/weapon.tscn" id="weapon"]
 
-[node name="NpcRig" type="Node3D"]
+[node name="NpcRig" type="Node3D" unique_id=475923691]
 
-[node name="Npc" parent="." node_paths=PackedStringArray("weapon", "inventory", "stats") instance=ExtResource("npc")]
+[node name="Stats" parent="." unique_id=1785138988 instance=ExtResource("stats")]
+
+[node name="Npc" parent="." unique_id=1553860883 node_paths=PackedStringArray("weapon", "inventory", "stats") instance=ExtResource("npc")]
 weapon = NodePath("../Weapon")
 inventory = NodePath("../Inventory")
 stats = NodePath("../Stats")
 
-[node name="Inventory" parent="." instance=ExtResource("inventory")]
+[node name="Inventory" parent="." unique_id=223152909 instance=ExtResource("inventory")]
 
-[node name="Weapon" parent="." node_paths=PackedStringArray("inventory") instance=ExtResource("weapon")]
+[node name="Weapon" parent="." unique_id=1142786693 node_paths=PackedStringArray("inventory") instance=ExtResource("weapon")]
 inventory = NodePath("../Inventory")
-
-[node name="Stats" parent="." instance=ExtResource("stats")]
