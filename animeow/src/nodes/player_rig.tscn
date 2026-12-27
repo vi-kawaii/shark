@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://src/ui/pause.tscn" id="1_qggub"]
+[ext_resource type="PackedScene" path="res://src/ui/wheel.tscn" id="wheel"]
 [ext_resource type="PackedScene" path="res://src/systems/camera.tscn" id="2_4omgo"]
 [ext_resource type="PackedScene" path="res://src/entities/player.tscn" id="3_qggub"]
 [ext_resource type="PackedScene" path="res://src/systems/inventory.tscn" id="4_73j1p"]
@@ -32,3 +33,5 @@ inventory = NodePath("../Inventory")
 stats = NodePath("../Stats")
 
 [node name="Pause" parent="." instance=ExtResource("1_qggub")]
+
+[node name="Wheel" parent="." instance=ExtResource("wheel")]
