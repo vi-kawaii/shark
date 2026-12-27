@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://besw15u27rrqr"]
+
+[ext_resource type="Script" uid="uid://caei7bl1fq1ew" path="res://src/ui/pause.gd" id="script"]
+
+[node name="Pause" type="Control" unique_id=997256387]
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+
+[node name="continue" type="Button" parent="." unique_id=1210553518]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="exit" type="Button" parent="." unique_id=2025284051]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.0
+offset_top = -15.5
+offset_right = 122.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Exit from the game to Desktop"

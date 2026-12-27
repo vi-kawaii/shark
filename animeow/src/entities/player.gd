@@ -39,7 +39,7 @@ func _ready() -> void:
 	#	"res://player/test_huge2.png",
 	#	"res://player/test_huge3.png"
 	#])
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_capsule = $CollisionShape3D.shape as CapsuleShape3D
 	_default_height = _capsule.height
 
