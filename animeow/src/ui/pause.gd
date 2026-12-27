@@ -2,8 +2,6 @@ extends Control
 
 class_name Pause
 
-@onready var wheel = $"../Wheel"
-
 
 func _ready() -> void:
 	visible = false
@@ -25,7 +23,7 @@ func _ready() -> void:
 
 
 func _input(e: InputEvent) -> void:
-	if wheel.visible:
+	if %Wheel.visible:
 		return
 
 	if e is InputEventKey and e.pressed and not e.echo:
