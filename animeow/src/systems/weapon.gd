@@ -83,14 +83,16 @@ func fire() -> void:
 	hand.ammo -= 1
 	hand.spent += 1
 
-	firing = true
-	await get_tree().create_timer(hand.fire_time).timeout
-	firing = false
-
 	fired.emit()
 
 	if hand.clip_empty:
 		reload()
+
+		return
+
+	firing = true
+	await get_tree().create_timer(hand.fire_time).timeout
+	firing = false
 
 
 func reload() -> void:
