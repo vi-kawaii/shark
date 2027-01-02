@@ -61,13 +61,17 @@ func _input(e: InputEvent) -> void:
 			var selected := inventory.select(e.keycode - KEY_1)
 			if selected != null:
 				weapon.switch(selected)
+
 		elif e.keycode == KEY_R:
 			weapon.reload()
+
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 		if e.pressed and weapon.hand:
 			weapon.fire()
-			if Aim.hit_with_camera(camera, $Marker3D):
+
+			if Aim.hit_with_camera(camera, $Marker3D, [get_rid()]):
 				Aim.victim.stats.dmg(weapon.hand.damage)
+
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
 		camera.aim_mode = e.pressed
 
@@ -76,8 +80,10 @@ func get_speed(mode: MoveMode) -> float:
 	match mode:
 		MoveMode.CROUCH:
 			return crouch_speed
+
 		MoveMode.RUN:
 			return run
+
 		_:
 			return walk
 
@@ -101,12 +107,14 @@ func apply_horizontal(direction: Vector3, s: float, accel: float, delta: float) 
 		var step := accel * delta * s
 		velocity.x = move_toward(velocity.x, target.x, step)
 		velocity.z = move_toward(velocity.z, target.z, step)
+
 	return velocity
 
 
 func apply_friction(delta: float) -> Vector3:
 	velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 	velocity.z = move_toward(velocity.z, 0.0, friction * delta)
+
 	return velocity
 
 
@@ -128,6 +136,7 @@ func _handle_horizontal(delta) -> void:
 		var s := get_speed(_current_move_mode())
 		var accel: float = acceleration if is_on_floor() else air_acceleration
 		velocity = apply_horizontal(direction, s, accel, delta)
+
 	elif is_on_floor():
 		velocity = apply_friction(delta)
 
@@ -135,13 +144,16 @@ func _handle_horizontal(delta) -> void:
 func _current_move_mode() -> MoveMode:
 	if crouching:
 		return MoveMode.CROUCH
+
 	if Input.is_action_pressed("sprint"):
 		return MoveMode.RUN
+
 	return MoveMode.WALK
 
 
 func _handle_vertical(delta) -> void:
 	if not is_on_floor():
 		velocity = apply_gravity(delta)
+
 	elif Input.is_action_just_pressed("jump") and not crouching:
 		velocity.y = jump_velocity
