@@ -6,11 +6,41 @@ signal changed
 signal fired
 signal reload_finished
 
+@export var inventory: Inventory
+
 var hand: WeaponFile
 
-var reloading := false
+var firing: bool
+var reloading: bool
 
-@export var inventory: Inventory
+
+func can_fire() -> bool:
+	if not hand:
+		return false
+
+	if reloading:
+		return false
+
+	if firing:
+		return false
+
+	if hand.no_ammo:
+		return false
+
+	return true
+
+
+func can_reload() -> bool:
+	if not can_fire():
+		return false
+
+	if not hand.spent:
+		return false
+
+	if hand.no_reserve:
+		return false
+
+	return true
 
 
 func try_append(weapon: WeaponFile) -> bool:
@@ -47,17 +77,15 @@ func switch(weapon: WeaponFile) -> void:
 
 
 func fire() -> void:
-	if not hand:
-		return
-
-	if reloading:
-		return
-
-	if hand.no_ammo:
+	if not can_fire():
 		return
 
 	hand.ammo -= 1
 	hand.spent += 1
+
+	firing = true
+	await get_tree().create_timer(hand.fire_time).timeout
+	firing = false
 
 	fired.emit()
 
@@ -66,19 +94,7 @@ func fire() -> void:
 
 
 func reload() -> void:
-	if not hand:
-		return
-
-	if reloading:
-		return
-
-	if hand.no_ammo:
-		return
-
-	if not hand.spent:
-		return
-
-	if hand.no_reserve:
+	if not can_reload():
 		return
 
 	hand.spent = 0

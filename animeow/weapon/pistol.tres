@@ -8,5 +8,5 @@ name = "Pistol"
 clip = 7
 damage = 23
 reload_time = 1.5
-shoot_time = 0.35
+fire_time = 0.35
 metadata/_custom_type_script = "uid://n6mcr4v742t7"
