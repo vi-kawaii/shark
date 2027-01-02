@@ -40,7 +40,9 @@ var aim_mode := false:
 	set(x):
 		aim_mode = x
 		target_fov = fov_zoom if x else fov_normal
+
 		var new_offset := aim_offset_zoom if x else aim_offset
+
 		target_offset.x = new_offset.x
 		target_offset.z = new_offset.z
 
@@ -75,6 +77,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not cam:
 		return
+
 	cam.fov = lerpf(cam.fov, target_fov, aim_smoothness * delta)
 	spring_arm.position = spring_arm.position.lerp(target_offset, aim_smoothness * delta)
 
@@ -85,9 +88,11 @@ func _physics_process(delta: float) -> void:
 
 	yaw_current = lerp_angle(yaw_current, yaw_target, delta * rot_smoothness)
 	pitch_current = lerpf(pitch_current, pitch_target, delta * rot_smoothness)
+
 	zoom_current = lerpf(zoom_current, zoom_target, delta * zoom_smoothness)
 
 	rotation.y = yaw_current
+
 	spring_arm.rotation.x = pitch_current
 	spring_arm.spring_length = zoom_current
 
@@ -96,11 +101,13 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		yaw_target -= e.relative.x * mouse_sensitivity
 		pitch_target -= e.relative.y * mouse_sensitivity
+
 		pitch_target = clampf(pitch_target, pitch_minimum, pitch_maximum)
 
 	if e is InputEventMouseButton and e.pressed:
 		if e.button_index == MOUSE_BUTTON_WHEEL_UP:
 			zoom_target = maxf(zoom_target - zoom_step, zoom_minimum)
+
 		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			zoom_target = minf(zoom_target + zoom_step, zoom_maximum)
 
@@ -108,6 +115,8 @@ func _input(e: InputEvent) -> void:
 func get_yaw_basis() -> Basis:
 	var forward = -cam.global_transform.basis.z
 	forward.y = 0.0
+
 	if forward.length_squared() < 0.001:
 		return Basis.IDENTITY
+
 	return Basis.looking_at(forward.normalized(), Vector3.UP)

@@ -24,7 +24,7 @@ enum MoveMode {
 
 @export var camera: Camera
 
-var crouching := false
+var crouching: bool
 
 var is_active: bool
 
@@ -40,6 +40,7 @@ func _ready() -> void:
 	#	"res://player/test_huge3.png"
 	#])
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 	_capsule = $CollisionShape3D.shape as CapsuleShape3D
 	_default_height = _capsule.height
 
@@ -47,38 +48,52 @@ func _ready() -> void:
 	camera.aim_mode = false
 	camera.target_offset.y = get_camera_height(false)
 
-	weapon.fired.connect(
-		func():
-			if not Aim.hit_from_perspective_of(camera, $Marker3D, [get_rid()]):
-				return
+	weapon.fired.connect(on_weapon_fired)
 
-			Aim.dmg_with(weapon),
-	)
+
+func _process(_delta: float) -> void:
+	handle_input()
 
 
 func _physics_process(delta: float) -> void:
 	_handle_crouch()
-	_handle_horizontal(delta)
-	_handle_vertical(delta)
+
+	handle_horizontal(delta)
+	handle_vertical(delta)
+
 	move_and_slide()
 
 
-func _input(e: InputEvent) -> void:
-	if e is InputEventKey and e.pressed and not e.echo:
-		if e.keycode >= KEY_1 and e.keycode <= KEY_9:
-			var selected := inventory.select(e.keycode - KEY_1)
-			if selected != null:
-				weapon.switch(selected)
+func on_weapon_fired() -> void:
+	var hit := Aim.hit_from_perspective_of(camera, $Marker3D, [get_rid()])
 
-		elif e.keycode == KEY_R:
-			weapon.reload()
+	if not hit:
+		return
 
-	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
-		if e.pressed:
-			weapon.fire()
+	Aim.dmg_with(weapon)
 
-	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
-		camera.aim_mode = e.pressed
+
+func handle_input() -> void:
+	if Input.is_action_just_pressed("pistol_chosen"):
+		weapon.switch(inventory.select(0))
+
+	if Input.is_action_just_pressed("rifle_chosen"):
+		weapon.switch(inventory.select(1))
+
+	if Input.is_action_just_pressed("sniper_chosen"):
+		weapon.switch(inventory.select(2))
+
+	if Input.is_action_just_pressed("reload"):
+		weapon.reload()
+
+	if Input.is_action_pressed("fire"):
+		weapon.fire()
+
+	if Input.is_action_just_pressed("aim"):
+		camera.aim_mode = true
+
+	if Input.is_action_just_released("aim"):
+		camera.aim_mode = false
 
 
 func get_speed(mode: MoveMode) -> float:
@@ -94,22 +109,24 @@ func get_speed(mode: MoveMode) -> float:
 
 
 func get_capsule_height(default_height: float, is_crouching: bool) -> float:
-	return default_height * (height_ratio if is_crouching else 1.0)
+	if is_crouching:
+		return default_height * height_ratio
+
+	return default_height
 
 
 func get_camera_height(is_crouching: bool) -> float:
-	return camera_height if is_crouching else stand_camera_height
+	if is_crouching:
+		return camera_height
 
-
-func apply_gravity(delta: float) -> Vector3:
-	velocity.y -= gravity * delta
-	return velocity
+	return stand_camera_height
 
 
 func apply_horizontal(direction: Vector3, s: float, accel: float, delta: float) -> Vector3:
 	if direction.length() > 0.1:
 		var target := direction * s
 		var step := accel * delta * s
+
 		velocity.x = move_toward(velocity.x, target.x, step)
 		velocity.z = move_toward(velocity.z, target.z, step)
 
@@ -129,17 +146,27 @@ func _handle_crouch() -> void:
 		return
 
 	crouching = want_crouch
+
 	_capsule.height = get_capsule_height(_default_height, crouching)
 	camera.target_offset.y = get_camera_height(crouching)
 
 
-func _handle_horizontal(delta) -> void:
+func handle_horizontal(delta: float) -> void:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var direction: Vector3 = (camera.get_yaw_basis() * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+
+	var direction := camera.get_yaw_basis() * Vector3(input_dir.x, 0, input_dir.y)
+	direction = direction.normalized()
 
 	if direction.length() > 0.1:
 		var s := get_speed(_current_move_mode())
-		var accel: float = acceleration if is_on_floor() else air_acceleration
+
+		var accel: float
+		if is_on_floor():
+			accel = acceleration
+
+		else:
+			accel = air_acceleration
+
 		velocity = apply_horizontal(direction, s, accel, delta)
 
 	elif is_on_floor():
@@ -156,9 +183,10 @@ func _current_move_mode() -> MoveMode:
 	return MoveMode.WALK
 
 
-func _handle_vertical(delta) -> void:
+func handle_vertical(delta: float) -> void:
 	if not is_on_floor():
-		velocity = apply_gravity(delta)
+		velocity.y -= gravity * delta
 
-	elif Input.is_action_just_pressed("jump") and not crouching:
-		velocity.y = jump_velocity
+	elif Input.is_action_just_pressed("jump"):
+		if not crouching:
+			velocity.y = jump_velocity
