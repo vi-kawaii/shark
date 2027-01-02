@@ -3,6 +3,10 @@ extends Node3D
 var victim: Character
 
 
+func dmg_with(weapon: Weapon):
+	victim.stats.dmg(weapon.hand.damage)
+
+
 func character_hit(result: Dictionary) -> bool:
 	if not result:
 		return false
@@ -27,7 +31,7 @@ func hit(from: Vector3, to: Vector3, exclude: Array[RID] = []) -> Dictionary:
 	return result
 
 
-func hit_with_camera(camera: Camera, marker: Marker3D, exclude: Array[RID] = []) -> bool:
+func hit_from_perspective_of(camera: Camera, marker: Marker3D, exclude: Array[RID] = []) -> bool:
 	var from := camera.cam.global_position as Vector3
 	var to := camera.cam.global_position - camera.cam.global_basis.z * 100.0 as Vector3
 

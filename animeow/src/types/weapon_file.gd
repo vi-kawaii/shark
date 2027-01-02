@@ -16,6 +16,7 @@ enum Type {
 @export var ammo: int
 
 @export var reload_time: float
+@export var shoot_time: float
 
 @export var spent: int
 

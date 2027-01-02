@@ -47,6 +47,14 @@ func _ready() -> void:
 	camera.aim_mode = false
 	camera.target_offset.y = get_camera_height(false)
 
+	weapon.fired.connect(
+		func():
+			if not Aim.hit_from_perspective_of(camera, $Marker3D, [get_rid()]):
+				return
+
+			Aim.dmg_with(weapon),
+	)
+
 
 func _physics_process(delta: float) -> void:
 	_handle_crouch()
@@ -66,11 +74,8 @@ func _input(e: InputEvent) -> void:
 			weapon.reload()
 
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
-		if e.pressed and weapon.hand:
+		if e.pressed:
 			weapon.fire()
-
-			if Aim.hit_with_camera(camera, $Marker3D, [get_rid()]):
-				Aim.victim.stats.dmg(weapon.hand.damage)
 
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
 		camera.aim_mode = e.pressed
